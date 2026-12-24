@@ -1,0 +1,82 @@
+{
+ "generated_at": "2026-12-23T23:55:52-04:00",
+ "sources": [
+  {
+   "id": "trabajito",
+   "name": "Trabajito",
+   "status": "ok",
+   "error": null,
+   "jobs_seen": 150,
+   "jobs_read": 150,
+   "seconds": 323.0,
+   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "failures_in_a_row": 0
+  },
+  {
+   "id": "trabajahora",
+   "name": "TrabajAhora!",
+   "status": "ok",
+   "error": null,
+   "jobs_seen": 171,
+   "jobs_read": 171,
+   "seconds": 30.7,
+   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "failures_in_a_row": 0
+  },
+  {
+   "id": "lostiempos",
+   "name": "Clasificados Los Tiempos",
+   "status": "ok",
+   "error": null,
+   "jobs_seen": 62,
+   "jobs_read": 62,
+   "seconds": 42.6,
+   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "failures_in_a_row": 0
+  },
+  {
+   "id": "trabajopolis",
+   "name": "Trabajópolis",
+   "status": "ok",
+   "error": null,
+   "jobs_seen": 8,
+   "jobs_read": 8,
+   "seconds": 2.3,
+   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "failures_in_a_row": 0
+  },
+  {
+   "id": "toptrabajos",
+   "name": "TopTrabajos",
+   "status": "ok",
+   "error": null,
+   "jobs_seen": 3,
+   "jobs_read": 3,
+   "seconds": 7.2,
+   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "failures_in_a_row": 0
+  },
+  {
+   "id": "remotive",
+   "name": "Remotive",
+   "status": "ok",
+   "error": null,
+   "jobs_seen": 8,
+   "jobs_read": 8,
+   "seconds": 1.7,
+   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "failures_in_a_row": 0
+  },
+  {
+   "id": "weworkremotely",
+   "name": "We Work Remotely",
+   "status": "ok",
+   "error": null,
+   "jobs_seen": 49,
+   "jobs_read": 49,
+   "seconds": 2.0,
+   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "failures_in_a_row": 0
+  }
+ ]
+}
