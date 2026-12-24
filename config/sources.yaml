@@ -1,0 +1,97 @@
+# Catálogo de fuentes. Agregar un sitio es agregar un bloque acá.
+#
+# tipo:
+#   html      listado web; abre cada aviso nuevo y lee schema.org/JobPosting
+#             (si no hay, usa el título y el texto de la página)
+#   tarjetas  todo sale del listado, con selectores CSS; no abre los avisos.
+#             Un campo es un selector, o {css, regex} para quedarse con una parte
+#   rss       cualquier feed RSS o Atom
+#
+# En `urls`, {pagina} se reemplaza por 1..paginas ({pagina0} por 0..paginas-1).
+settings:
+  timezone: America/La_Paz
+  user_agent: "TrabajosBoliviaBot/1.0 (agregador de empleos; respeta robots.txt)"
+  timeout_segundos: 20
+  pausa_segundos: 1.5          # entre pedidos al mismo sitio
+  fuentes_en_paralelo: 5
+  dias_sin_fecha_limite: 30    # vigencia de un aviso que no dice cuándo cierra
+  dias_conservar_vencidos: 3
+  horas_nuevo: 48              # cuánto tiempo lleva la marca "nuevo"
+
+sources:
+  - id: trabajito
+    nombre: Trabajito
+    tipo: html
+    urls: ["https://www.trabajito.com.bo/empleos/bolivia?page={pagina}"]
+    paginas: 50              # corta solo al llegar a la última
+    enlace_regex: "/trabajo/[^/]+/[^/?]+-[A-Z0-9]{4}$"
+    max_detalles: 150        # avisos nuevos por corrida; el resto, en la próxima
+
+  - id: trabajahora
+    nombre: TrabajAhora!
+    tipo: tarjetas
+    urls:
+      - "https://trabajahora.com/country/jobs/list/bolivia"
+      - "https://trabajahora.com/city/jobs/list/bolivia/la-paz"
+      - "https://trabajahora.com/city/jobs/list/bolivia/el-alto"
+      - "https://trabajahora.com/city/jobs/list/bolivia/santa-cruz-de-la-sierra"
+      - "https://trabajahora.com/city/jobs/list/bolivia/cochabamba"
+      - "https://trabajahora.com/city/jobs/list/bolivia/sucre"
+      - "https://trabajahora.com/city/jobs/list/bolivia/oruro"
+      - "https://trabajahora.com/city/jobs/list/bolivia/potosi"
+      - "https://trabajahora.com/city/jobs/list/bolivia/trinidad"
+    tarjeta: ".ta-job-card"
+    enlace: "a[href*='jobId=']"
+    campos:
+      title: ".ta-job-card-title"
+      company: ".ta-job-card-company"
+      jornada: ".ta-job-card-meta li:nth-of-type(1)"
+      location: "a[href*='maps.google']"
+      published: {css: ".ta-job-card-meta li:nth-of-type(3)", regex: "del (.+?) al "}
+      expires: {css: ".ta-job-card-meta li:nth-of-type(3)", regex: " al (.+)$"}
+
+  - id: lostiempos
+    nombre: Clasificados Los Tiempos
+    tipo: tarjetas
+    urls: ["https://clasificados.lostiempos.com/empleos-trabajos?sort_by=created&sort_order=DESC&page={pagina0}"]
+    paginas: 4               # el sitio pide 10 s entre pedidos y se respeta
+    tarjeta: ".view-content > .views-row"
+    campos: {title: ".title a", published: ".publish-date .field-content", description: ".body", location: ".description"}
+    titulo_desde_texto: true # el sitio corta los títulos: "Se Requiere Señoritas Para"
+    # En la misma sección la gente ofrece sus servicios: eso no es un empleo.
+    incluir_regex: "requ?i|necesi|precis|busc|solicit|contrat|vacan|incorpora"
+    excluir_regex: "alquil|amplificaci[oó]n|para tus fiestas|ofrezco|a domicilio|busco trabajo"
+
+  - id: trabajopolis
+    nombre: Trabajópolis
+    tipo: tarjetas           # solo la portada: el resto pide verificación anti-robot
+    urls: ["https://www.trabajopolis.bo/"]
+    tarjeta: ".job-box"
+    campos: {title: "a.link-anuncio", company: ".company-link", location: "label", published: "span.hidden-xs"}
+
+  - id: toptrabajos
+    nombre: TopTrabajos
+    tipo: html
+    urls: ["https://www.toptrabajos.com/bo/empleos"]
+    enlace_regex: "toptrabajos\\.com/bo/empleos/[^/?]+-[A-Za-z0-9]{8}$"
+    max_detalles: 30
+
+  - id: remotive
+    nombre: Remotive
+    tipo: rss
+    urls: ["https://remotive.com/remote-jobs/feed"]
+    remoto: true             # solo se guardan los que aceptan gente en Bolivia
+
+  - id: weworkremotely
+    nombre: We Work Remotely
+    tipo: rss
+    urls: ["https://weworkremotely.com/remote-jobs.rss"]
+    remoto: true
+
+  # Rechaza a todos los bots (HTTP 403). Queda anotada para no reintentarla.
+  - id: computrabajo
+    nombre: Computrabajo Bolivia
+    activa: false
+    tipo: html
+    urls: ["https://bo.computrabajo.com/"]
+    enlace_regex: "/ofertas-de-trabajo/oferta-de-trabajo-de-"

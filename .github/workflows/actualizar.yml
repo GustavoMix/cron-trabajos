@@ -1,0 +1,59 @@
+name: Actualizar trabajos
+
+on:
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: "Leer solo estas fuentes (ids separados por coma)"
+        required: false
+        default: ""
+  schedule:
+    # 06:23, 10:23, 14:23, 18:23 y 22:23 en Bolivia (GitHub usa UTC, Bolivia es UTC-4).
+    - cron: "23 2,10,14,18,22 * * *"
+  push:
+    paths: ["**.py", "config/**", "requirements.txt", ".github/workflows/actualizar.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  # En cola, no cancelada: cortar una corrida a la mitad pierde lo leído.
+  group: trabajos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Pruebas
+        run: python -m unittest discover -s tests -t .
+      - name: Leer fuentes
+        id: leer
+        # Sale con error solo si fallaron TODAS. Igual se guarda el estado.
+        continue-on-error: true
+        env:
+          SOLO: ${{ inputs.solo }}
+        run: python main.py --solo "$SOLO"
+      - name: Guardar resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then echo "Sin cambios."; exit 0; fi
+          git commit -m "Actualizar trabajos"
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase || { git rebase --abort || true; }
+            sleep $((i * 5))
+          done
+          echo "::error::No se pudo guardar después de 3 intentos."; exit 1
+      - name: Avisar si no respondió ninguna fuente
+        if: steps.leer.outcome == 'failure'
+        run: echo "::error::Ninguna fuente respondió. Ver data/estado_fuentes.json"; exit 1
