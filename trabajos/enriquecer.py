@@ -57,10 +57,12 @@ def titulo(t: str) -> str:
     if not letras:
         return t
     if sum(c.isupper() for c in letras) / len(letras) > 0.6 and len(letras) > 4:
-        t = re.sub(r"^(?:LP|SC|SCZ|CB|CBBA|OR|ON|PT|TJ|BN|CH|PD) ?- ?(?=\w{4})", "", t)  # código de sucursal
         t = " ".join(_palabra(p) for p in t.split(" "))
         for patron, nombre in _RE_PROPIOS:
             t = patron.sub(nombre, t)
+    # Códigos internos: la sucursal adelante ("SC - Oficial") y "(e)" de encargado atrás.
+    t = re.sub(r"^(?:LP|EA|SCZ?|CB|CBBA|OR|ON|PT|TJ|BN|CH|PD)(?: - ?| ?- )(?=\w{4})", "", t, flags=re.I)
+    t = re.sub(r"\s*\(e\)$", "", t, flags=re.I)
     # "Cajer@" y "Cajero (a)" se leen mejor igual en todos lados.
     t = re.sub(r"(\w)@(?=\W|$)", r"\1o/a", t)
     t = re.sub(r"\s*\((as?|os?|es)\)", lambda m: "/" + m[1].lower(), t, flags=re.I)

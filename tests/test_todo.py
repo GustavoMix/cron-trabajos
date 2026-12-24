@@ -84,7 +84,7 @@ class Interpretacion(unittest.TestCase):
             "SUPERVISOR DE TI - SUCRE": "Supervisor de TI - Sucre", "CAJERO(A)": "Cajero/a", "Cajer@": "Cajero/a",
             "🎓 ¡PASANTE CONTABLE!": "Pasante contable", "Key Account Manager (La Paz)": "Key Account Manager (La Paz)",
             "GERENTE EN POTOSÍ": "Gerente en Potosí", "ATENCION AL CLIENTE": "Atención al cliente",
-            "ON - ANALISTA DE INFORMACION(CIO)": "Analista de información(CIO)", "EMPRESA ACME SRL": "Empresa acme SRL", "Contador": "Contador"}.items():
+            "ON - ANALISTA DE INFORMACION(CIO)": "Analista de información(CIO)", "EMPRESA ACME SRL": "Empresa acme SRL", "Ea - oficial de servicio (e)": "Oficial de servicio", "On-site Engineer": "On-site Engineer", "Contador": "Contador"}.items():
             self.assertEqual(en.titulo(crudo), bueno)
             self.assertEqual(en.titulo(bueno), bueno)
 
