@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T07:21:51-04:00",
+ "generated_at": "2026-12-24T07:36:32-04:00",
  "sources": [
   {
    "id": "trabajito",
@@ -8,10 +8,10 @@
    "error": null,
    "jobs_seen": 826,
    "jobs_read": 0,
-   "seconds": 80.9,
-   "jobs_usual": 617,
+   "seconds": 82.2,
+   "jobs_usual": 659,
    "warning": null,
-   "last_ok_at": "2026-12-24T07:21:51-04:00",
+   "last_ok_at": "2026-12-24T07:36:32-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -21,10 +21,10 @@
    "error": null,
    "jobs_seen": 180,
    "jobs_read": 180,
-   "seconds": 46.9,
+   "seconds": 46.5,
    "jobs_usual": 180,
    "warning": null,
-   "last_ok_at": "2026-12-24T07:21:51-04:00",
+   "last_ok_at": "2026-12-24T07:36:32-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -34,10 +34,10 @@
    "error": null,
    "jobs_seen": 62,
    "jobs_read": 62,
-   "seconds": 41.1,
+   "seconds": 41.9,
    "jobs_usual": 62,
    "warning": null,
-   "last_ok_at": "2026-12-24T07:21:51-04:00",
+   "last_ok_at": "2026-12-24T07:36:32-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -47,10 +47,10 @@
    "error": null,
    "jobs_seen": 8,
    "jobs_read": 8,
-   "seconds": 2.1,
+   "seconds": 2.0,
    "jobs_usual": 8,
    "warning": null,
-   "last_ok_at": "2026-12-24T07:21:51-04:00",
+   "last_ok_at": "2026-12-24T07:36:32-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -60,10 +60,10 @@
    "error": null,
    "jobs_seen": 3,
    "jobs_read": 0,
-   "seconds": 1.6,
+   "seconds": 1.9,
    "jobs_usual": 3,
    "warning": null,
-   "last_ok_at": "2026-12-24T07:21:51-04:00",
+   "last_ok_at": "2026-12-24T07:36:32-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -73,10 +73,10 @@
    "error": null,
    "jobs_seen": 8,
    "jobs_read": 8,
-   "seconds": 1.7,
+   "seconds": 1.8,
    "jobs_usual": 8,
    "warning": null,
-   "last_ok_at": "2026-12-24T07:21:51-04:00",
+   "last_ok_at": "2026-12-24T07:36:32-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -86,10 +86,10 @@
    "error": null,
    "jobs_seen": 48,
    "jobs_read": 48,
-   "seconds": 2.4,
+   "seconds": 2.1,
    "jobs_usual": 48,
    "warning": null,
-   "last_ok_at": "2026-12-24T07:21:51-04:00",
+   "last_ok_at": "2026-12-24T07:36:32-04:00",
    "failures_in_a_row": 0
   }
  ]
