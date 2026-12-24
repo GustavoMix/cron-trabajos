@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-24T13:23:03-04:00",
+ "generated_at": "2026-12-24T19:07:37-04:00",
  "days": [
   {
    "date": "2026-12-24",
-   "active": 1180,
-   "found": 738
+   "active": 1191,
+   "found": 749
   }
  ],
  "salaries": [
@@ -24,7 +24,7 @@
    "key": "administracion",
    "label": "Administración",
    "median_bob": 3300,
-   "count": 8
+   "count": 9
   },
   {
    "key": "otros",
@@ -97,18 +97,23 @@
    "count": 22
   },
   {
+   "key": "nibol",
+   "label": "NIBOL Ltda.",
+   "count": 21
+  },
+  {
+   "key": "acierta cainco",
+   "label": "Acierta - CAINCO",
+   "count": 20
+  },
+  {
    "key": "human value",
    "label": "Human Value",
    "count": 20
   },
   {
-   "key": "nibol",
-   "label": "NIBOL Ltda.",
-   "count": 20
-  },
-  {
-   "key": "acierta cainco",
-   "label": "Acierta - CAINCO",
+   "key": "crecer ifd",
+   "label": "Crecer IFD",
    "count": 19
   },
   {
@@ -117,23 +122,18 @@
    "count": 17
   },
   {
-   "key": "crecer ifd",
-   "label": "Crecer IFD",
-   "count": 15
-  },
-  {
    "key": "idepro",
    "label": "idepro",
    "count": 15
   },
   {
-   "key": "cruzimex",
-   "label": "Cruzimex Ltda",
-   "count": 13
-  },
-  {
    "key": "indatta",
    "label": "Indatta",
+   "count": 14
+  },
+  {
+   "key": "cruzimex",
+   "label": "Cruzimex Ltda",
    "count": 13
   },
   {
