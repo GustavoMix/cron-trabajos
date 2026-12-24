@@ -11,6 +11,7 @@ from urllib.robotparser import RobotFileParser
 import httpx
 from bs4 import BeautifulSoup
 
+from .enriquecer import titulo_de
 from .texto import limpiar_html, norm
 
 
@@ -145,7 +146,7 @@ def leer_jobposting(html: str, url: str) -> Optional[Dict[str, Any]]:
     return None
 
 
-def leer_pagina(html: str, url: str) -> Optional[Dict[str, Any]]:
+def leer_pagina(html: str, url: str, contenido: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """Respaldo sin datos estructurados: h1 y cuerpo principal."""
     sopa = BeautifulSoup(html, "html.parser")
     h1 = sopa.find("h1")
@@ -154,8 +155,13 @@ def leer_pagina(html: str, url: str) -> Optional[Dict[str, Any]]:
     for n in sopa(["nav", "header", "footer", "aside", "form"]):
         if h1 not in n.descendants:
             n.decompose()
-    cuerpo = sopa.find("article") or sopa.find("main") or sopa.body or sopa
-    return {"title": h1.get_text(" ", strip=True), "description": limpiar_html(str(cuerpo)), "url": url}
+    cuerpo = (contenido and sopa.select_one(contenido)) or sopa.find("article") or sopa.find("main") or sopa.body or sopa
+    # Algunos sitios arman el h1 como "Puesto · Empresa · Ciudad".
+    puesto, *resto = [x.strip() for x in h1.get_text(" ", strip=True).split(" · ")]
+    empresa, lugar = resto if len(resto) == 2 else (None, None)
+    if len(resto) not in (0, 2):
+        puesto = " · ".join([puesto, *resto])
+    return {"title": puesto, "company": empresa, "location": lugar, "description": limpiar_html(str(cuerpo)), "url": url}
 
 
 def enlaces(html: str, base: str, patron: str) -> List[str]:
@@ -180,21 +186,26 @@ async def html(c: Cliente, f: Dict[str, Any], conocidas: set) -> List[Dict[str, 
     urls: Dict[str, None] = {}
     maximo = f.get("max_detalles", 40)
     sin_leer = 0
+    completo = True
     for listado in _paginas(f):
         for pagina in listado:
             if sin_leer >= maximo:
+                completo = False
                 break
             try:
                 r = await c.get(pagina)
             except (Bloqueado, httpx.HTTPError):
                 if not urls:
                     raise
+                completo = False
                 break  # con lo juntado alcanza para esta corrida
             hallados = [u for u in enlaces(r.text, str(r.url), f["enlace_regex"]) if u not in urls]
             if not hallados:
                 break  # pasamos la última página
             urls.update(dict.fromkeys(hallados))
             sin_leer += sum(u not in conocidas for u in hallados)
+        else:
+            completo = completo and len(listado) == 1  # se acabaron las páginas pedidas, no el listado
     if not urls:
         raise ValueError("el listado no trajo ningún aviso (¿cambió la página?)")
     salida = [{"url": u, "ya_conocida": True} for u in urls if u in conocidas]
@@ -210,23 +221,32 @@ async def html(c: Cliente, f: Dict[str, Any], conocidas: set) -> List[Dict[str, 
         except httpx.HTTPError:
             fallas += 1
             continue
-        crudo = leer_jobposting(cuerpo, u) or leer_pagina(cuerpo, u)
+        crudo = leer_jobposting(cuerpo, u) or leer_pagina(cuerpo, u, f.get("contenido"))
         if crudo:
             salida.append(crudo)
         else:
             fallas += 1
     if nuevas and fallas == len(nuevas):
         raise ValueError("ningún aviso se pudo leer (¿cambió la página?)")
+    f["completo"] = completo and bool(f.get("listado_completo"))
     return salida
 
 
-def titulo_de(texto: str) -> str:
-    """Primera frase del aviso, sin teléfonos y con un largo de título."""
-    t = re.split(r"\.\s|\n|\b(?:cel|telf?|ref|whatsapp|wsp|informes|interesad\w+)\b", texto, maxsplit=1, flags=re.I)[0]
-    t = re.split(r"\s*[-–(,]*\s*\d{7,}", t)[0].strip(" ,.;:-")
-    if len(t) > 90:
-        t = t[:90].rsplit(" ", 1)[0].rstrip(" ,.;:-") + "…"
-    return t[:1].upper() + t[1:].lower() if len(t) >= 12 else ""
+def descripciones_del_listado(html_: str, titulos: List[str]) -> List[Optional[str]]:
+    """Hay listados que publican cada aviso como JobPosting, en el mismo orden que las tarjetas.
+
+    Se cruza por posición y se exige el mismo título: ante la duda, sin descripción.
+    """
+    for s in BeautifulSoup(html_, "html.parser").find_all("script", type="application/ld+json"):
+        try:
+            dato = json.loads(s.string or "", strict=False)
+        except ValueError:
+            continue
+        items = [o for o in _objetos(dato) if o.get("@type") == "JobPosting"]
+        if len(items) == len(titulos):
+            return [limpiar_html(str(o.get("description") or "").replace("\n", "<br>")) if norm(o.get("title")) == norm(t) else None
+                    for o, t in zip(items, titulos)]
+    return [None] * len(titulos)
 
 
 def leer_tarjetas(html_: str, base: str, f: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -246,6 +266,9 @@ def leer_tarjetas(html_: str, base: str, f: Dict[str, Any]) -> List[Dict[str, An
             a["title"] = titulo_de(a["description"]) or a["title"]
         if a.get("title") and enlace and enlace.get("href"):
             salida.append(dict(a, url=url_canonica(urljoin(base, enlace["href"]))))
+    if f.get("descripcion_jsonld"):
+        for a, d in zip(salida, descripciones_del_listado(html_, [a["title"] for a in salida])):
+            a["description"] = d
     return salida
 
 

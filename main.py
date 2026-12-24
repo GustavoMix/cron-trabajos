@@ -7,6 +7,7 @@
 import argparse
 import asyncio
 import json
+import os
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -20,7 +21,7 @@ from trabajos import catalogo, fuentes, salida
 async def correr(config: Path, out: Path, solo: set, transporte=None, ahora=None) -> int:
     conf = yaml.safe_load(config.read_text(encoding="utf-8"))
     cfg = conf["settings"]
-    activas = [f for f in conf["sources"] if f.get("activa", True) and (not solo or f["id"] in solo)]
+    activas = [dict(f) for f in conf["sources"] if f.get("activa", True) and (not solo or f["id"] in solo)]
     if not activas:
         raise SystemExit("No hay fuentes que leer: revisá --solo y config/sources.yaml")
     ahora = ahora or datetime.now(ZoneInfo(cfg["timezone"]))
@@ -49,16 +50,22 @@ async def correr(config: Path, out: Path, solo: set, transporte=None, ahora=None
             tocadas = {a["url"] for a in crudos if a.get("ya_conocida")}
             nuevos = [catalogo.construir(a, f, ahora) for a in crudos if not a.get("ya_conocida")]
             previo = anterior.get(f["id"], {})
+            # Un sitio que responde pero trae mucho menos que siempre suele haber cambiado de diseño.
+            normal = previo.get("jobs_usual") or len(crudos)
+            baja = estado == "ok" and normal >= 10 and len(crudos) < normal * 0.4
             info = {
                 "id": f["id"], "name": f["nombre"], "status": estado, "error": error,
                 "jobs_seen": len(crudos), "jobs_read": len(nuevos), "seconds": round(time.monotonic() - t, 1),
+                "jobs_usual": round(normal * 0.8 + len(crudos) * 0.2) if estado == "ok" else normal,
+                "warning": f"Trajo {len(crudos)} avisos; lo normal son {normal}" if baja else None,
                 "last_ok_at": marca if estado == "ok" else previo.get("last_ok_at"),
                 "failures_in_a_row": 0 if estado == "ok" else previo.get("failures_in_a_row", 0) + 1}
             print(f"[{estado:>9}] {f['nombre']}: {len(crudos)} avisos, {len(nuevos)} leídos" + (f" — {error}" if error else ""))
             return tocadas, nuevos, info
 
     res = await asyncio.gather(*(una(f) for f in activas))
-    jobs = catalogo.actualizar(previos, [n for r in res for n in r[1]], set().union(*(r[0] for r in res)), ahora, cfg)
+    jobs = catalogo.actualizar(previos, [n for r in res for n in r[1]], set().union(*(r[0] for r in res)), ahora, cfg,
+                               frozenset(f["id"] for f in activas if f.get("completo")))
     # Los vencidos se olvidan, pero su URL se recuerda un tiempo: hay sitios que
     # los siguen listando y se bajarían de nuevo en cada corrida.
     vigentes = {s["url"] for j in jobs for s in j["sources"]}
@@ -71,8 +78,15 @@ async def correr(config: Path, out: Path, solo: set, transporte=None, ahora=None
     # Con --solo se conserva el estado de las fuentes que no se leyeron.
     leidas = {r[2]["id"]: r[2] for r in res}
     estado = [e for f in conf["sources"] if (e := leidas.get(f["id"]) or (anterior.get(f["id"]) if f.get("activa", True) else None))]
-    salida.publicar(out, jobs, estado, marca, dict(sorted(descartadas.items())))
-    print(f"Total: {sum(j['is_active'] for j in jobs)} trabajos vigentes")
+    salida.publicar(out, jobs, estado, ahora, dict(sorted(descartadas.items())))
+    vigentes_n = sum(j["is_active"] for j in jobs)
+    print(f"Total: {vigentes_n} trabajos vigentes")
+    if ruta_resumen := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(ruta_resumen, "a", encoding="utf-8") as s:
+            s.write(salida.resumen_md(vigentes_n, sum(j["is_active"] and j["is_new"] for j in jobs), estado))
+    for e in estado:
+        if problema := e["error"] or e.get("warning"):
+            print(f"::warning title={e['name']}::{problema}")
     return 0 if any(e["status"] == "ok" for e in leidas.values()) else 1
 
 

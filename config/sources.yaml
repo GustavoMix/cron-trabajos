@@ -7,6 +7,9 @@
 #             Un campo es un selector, o {css, regex} para quedarse con una parte
 #   rss       cualquier feed RSS o Atom
 #
+# Opciones: `contenido` (CSS del texto del aviso), `listado_completo` (retirar lo que
+# deja de figurar) y `descripcion_jsonld` (descripciones publicadas junto al listado).
+#
 # En `urls`, {pagina} se reemplaza por 1..paginas ({pagina0} por 0..paginas-1).
 settings:
   timezone: America/La_Paz
@@ -23,9 +26,11 @@ sources:
     nombre: Trabajito
     tipo: html
     urls: ["https://www.trabajito.com.bo/empleos/bolivia?page={pagina}"]
-    paginas: 50              # corta solo al llegar a la última
+    paginas: 100             # corta solo al llegar a la última
+    listado_completo: true   # si un aviso deja de figurar, el sitio lo retiró
+    contenido: ".job-detail" # texto del aviso cuando no trae JobPosting
     enlace_regex: "/trabajo/[^/]+/[^/?]+-[A-Z0-9]{4}$"
-    max_detalles: 150        # avisos nuevos por corrida; el resto, en la próxima
+    max_detalles: 350        # avisos nuevos por corrida; el resto, en la próxima
 
   - id: trabajahora
     nombre: TrabajAhora!
@@ -40,12 +45,19 @@ sources:
       - "https://trabajahora.com/city/jobs/list/bolivia/oruro"
       - "https://trabajahora.com/city/jobs/list/bolivia/potosi"
       - "https://trabajahora.com/city/jobs/list/bolivia/trinidad"
+      - "https://trabajahora.com/city/jobs/list/bolivia/warnes"
+      - "https://trabajahora.com/city/jobs/list/bolivia/la-guardia"
+      - "https://trabajahora.com/city/jobs/list/bolivia/montero"
+      - "https://trabajahora.com/city/jobs/list/bolivia/cotoca"
+      - "https://trabajahora.com/city/jobs/list/bolivia/camiri"
+    descripcion_jsonld: true # el listado trae las descripciones aparte, en el mismo orden
     tarjeta: ".ta-job-card"
     enlace: "a[href*='jobId=']"
     campos:
       title: ".ta-job-card-title"
       company: ".ta-job-card-company"
       jornada: ".ta-job-card-meta li:nth-of-type(1)"
+      vacancies: {css: ".ta-job-card-meta li:nth-of-type(2)", regex: "(\\d+) vacante"}
       location: "a[href*='maps.google']"
       published: {css: ".ta-job-card-meta li:nth-of-type(3)", regex: "del (.+?) al "}
       expires: {css: ".ta-job-card-meta li:nth-of-type(3)", regex: " al (.+)$"}

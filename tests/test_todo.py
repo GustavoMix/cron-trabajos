@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 import httpx
 
 from main import correr
-from trabajos import catalogo, clasificar as cl, fuentes
+from trabajos import catalogo, clasificar as cl, enriquecer as en, fuentes
 from trabajos.texto import cierre_en_texto, fecha
 
 TZ = ZoneInfo("America/La_Paz")
@@ -46,7 +46,9 @@ class Interpretacion(unittest.TestCase):
         for titulo, esperado in {
             "Auxiliar Contable": "contabilidad", "Médico general": "salud", "Ejecutivo de Ventas": "ventas",
             "Desarrollador Backend": "tecnologia", "Asistente administrativa": "administracion",
-            "Atención al Cliente": "atencion_cliente", "ASESOR/A INMOBILIARIO": "ventas", "Astronauta": "otros"}.items():
+            "Atención al Cliente": "atencion_cliente", "ASESOR/A INMOBILIARIO": "ventas", "Astronauta": "otros", "COCINEROS": "gastronomia",
+            "Cajer@": "atencion_cliente", "Supervisor de ventas": "ventas", "SUPERVISORES": "administracion", "DOCENTES": "educacion",
+            "SOPORTE DE TECNOLOGIA DE LA INFORMACION (TI)": "tecnologia", "Necesito peluquera(o)": "belleza"}.items():
             self.assertEqual(cl.categoria(titulo), esperado, titulo)
 
     def test_lugar(self):
@@ -58,6 +60,9 @@ class Interpretacion(unittest.TestCase):
         self.assertEqual(cl.salario("Sueldo Bs. 3.500 a 4.200"), {"min": 3500, "max": 4200, "currency": "BOB"})
         self.assertEqual(cl.salario("$us 800")["currency"], "USD")
         self.assertEqual(cl.salario("sin experiencia, sueldo 3.500 Bs. 60762186")["min"], 3500)
+        self.assertEqual(cl.salario("cama adentro, sueldo 3.030.- ref.: 79393183")["min"], 3030)
+        self.assertEqual(cl.salario("con experiencia, 1.900 bs")["min"], 1900)
+        self.assertIsNone(cl.salario("ventas por 15.000 unidades")["min"])
         self.assertIsNone(cl.salario("pasaje Bs 20")["min"])
         self.assertIsNone(cl.salario("llamar al 70012345")["min"])
 
@@ -68,7 +73,70 @@ class Interpretacion(unittest.TestCase):
         self.assertFalse(cl.alertas("Se requiere señorita para secretaria con experiencia"))
 
 
+    def test_categoria_por_descripcion(self):
+        self.assertEqual(cl.categoria("Se requiere personal", "para atención de cafetería, zona sur"), "gastronomia")
+        largo = "Empresa del rubro. " * 15
+        self.assertEqual(cl.categoria("Pasante", largo + "hospital"), "otros")  # una mención suelta no alcanza
+        self.assertEqual(cl.categoria("Pasante", largo + "contabilidad y facturación"), "contabilidad")
+
+    def test_titulo(self):
+        for crudo, bueno in {
+            "SUPERVISOR DE TI - SUCRE": "Supervisor de TI - Sucre", "CAJERO(A)": "Cajero/a", "Cajer@": "Cajero/a",
+            "🎓 ¡PASANTE CONTABLE!": "Pasante contable", "Key Account Manager (La Paz)": "Key Account Manager (La Paz)",
+            "GERENTE EN POTOSÍ": "Gerente en Potosí", "ATENCION AL CLIENTE": "Atención al cliente",
+            "ON - ANALISTA DE INFORMACION(CIO)": "Analista de información(CIO)", "EMPRESA ACME SRL": "Empresa acme SRL", "Contador": "Contador"}.items():
+            self.assertEqual(en.titulo(crudo), bueno)
+            self.assertEqual(en.titulo(bueno), bueno)
+
+    def test_empresa(self):
+        for cruda, buena in {"BANCO FORTALEZA S.A.": "Banco Fortaleza S.A.", "TIENDAS 3B": "Tiendas 3B", "AJE GROUP BOLIVIA": "AJE Group Bolivia",
+                             "UNIVERSIDAD DE LA PAZ": "Universidad de La Paz", "BPO Center": "BPO Center", "COFAR": "COFAR", None: None}.items():
+            self.assertEqual(en.empresa(cruda), buena)
+
+    def test_titulo_generico(self):
+        j = catalogo.construir({"title": "REQUERIMIENTO DE PERSONAL", "url": "https://a.bo/1", "description":
+            "REQUERIMIENTO DE PERSONAL\nSe busca personal con ganas de formarse en el área de cocina."}, F, AHORA)
+        self.assertEqual((j["title"], j["category"]), ("Se busca personal con ganas de formarse en el área de cocina", "gastronomia"))
+
+    def test_experiencia(self):
+        for texto, meses in {
+            "Experiencia mínima de 2 años en ventas": 24, "Experiencia mínima de seis meses en caja": 6, "con o sin experiencia": 0,
+            "Al menos 1 año de experiencia": 12, "Mayor de 21 años. Con experiencia": None, "Contar con experiencia en ventas": None,
+            "Somos una empresa con 10 años de experiencia en el mercado": None, "3+ years of professional experience": 36,
+            "No se requiere experiencia": 0}.items():
+            self.assertEqual(en.experiencia(texto), meses, texto)
+
+    def test_contacto(self):
+        self.assertEqual(en.contacto("Cel.: 77400144 o rrhh@acme.com.bo"), {"phone": "59177400144", "email": "rrhh@acme.com.bo"})
+        self.assertEqual(en.contacto("whatsapp +591 700-12345")["phone"], "59170012345")
+        self.assertIsNone(en.contacto("NIT 1020304050 sueldo 7.000.000"))
+
+    def test_marcas_y_resumen(self):
+        t = "Vendedor\nEmpresa líder busca vendedor con licencia de conducir y manejo de Excel. Ofrecemos comisiones por venta. Cel 77400144"
+        self.assertEqual(en.marcas(en.REQUISITOS, t), ["Licencia de conducir", "Excel"])
+        self.assertEqual(en.marcas(en.BENEFICIOS, t), ["Comisiones"])
+        self.assertNotIn("7740", en.resumen("Vendedor", t))
+        self.assertIsNone(en.resumen("Vendedor", "Vendedor"))
+
+    def test_enriquecer_dos_veces_da_lo_mismo(self):
+        j = catalogo.construir({"title": "CHOFER(A)", "url": "https://a.bo/1", "description": "Con 2 años de experiencia, sueldo Bs 3.500\nComparte este trabajo\nOtro"}, F, AHORA)
+        self.assertNotIn("Comparte", j["description"])
+        self.assertEqual(en.enriquecer(json.loads(json.dumps(j))), j)
+
+
 class Lectura(unittest.TestCase):
+    def test_descripciones_del_listado(self):
+        def pagina(titulo):
+            item = {"@type": "ListItem", "item": {"@type": "JobPosting", "title": titulo, "description": "Línea 1\r\nLínea 2"}}
+            return '<div class="c"><a href="/1">CHEF</a></div><script type="application/ld+json">' + json.dumps({"@type": "ItemList", "itemListElement": [item]}) + "</script>"
+        f = {"tarjeta": ".c", "campos": {"title": "a"}, "descripcion_jsonld": True}
+        self.assertEqual(fuentes.leer_tarjetas(pagina("Chef"), "https://a.bo/", f)[0]["description"], "Línea 1\nLínea 2")
+        self.assertIsNone(fuentes.leer_tarjetas(pagina("Otro"), "https://a.bo/", f)[0]["description"])
+
+    def test_h1_con_empresa_y_ciudad(self):
+        p = fuentes.leer_pagina('<h1>Cajero · ACME · Montero</h1><div class="d">Texto</div><p>Relacionados</p>', "https://a.bo/1", ".d")
+        self.assertEqual((p["title"], p["company"], p["location"], p["description"]), ("Cajero", "ACME", "Montero", "Texto"))
+
     def test_jobposting(self):
         j = catalogo.construir(fuentes.leer_jobposting(AVISO, "https://a.bo/1"), F, AHORA)
         self.assertEqual((j["title"], j["company"], j["city"], j["description"]), ("Contador Senior", "ACME", "El Alto", "Llevar libros"))
@@ -125,6 +193,23 @@ class Historial(unittest.TestCase):
     def test_sin_empresa_no_une(self):
         r = catalogo.actualizar([], [self.job(company=None), self.job("https://b.bo/9", company=None)], set(), AHORA, {})
         self.assertEqual(len(r), 2)
+
+    def test_sin_lugar_no_une(self):
+        r = catalogo.actualizar([], [self.job(location=None), self.job("https://b.bo/9", location=None)], set(), AHORA, {})
+        self.assertEqual(len(r), 2)
+
+    def test_mismo_texto_en_dos_sitios(self):
+        d = "Buscamos chofer responsable para reparto en la ciudad. " * 6
+        r = catalogo.actualizar([], [self.job(company=None, description=d), self.job("https://b.bo/9", company=None, description=d)], set(), AHORA, {})
+        self.assertEqual((len(r), len(r[0]["sources"])), (1, 2))
+
+    def test_aviso_retirado(self):
+        r = catalogo.actualizar([], [self.job()], set(), AHORA, {})
+        luego = AHORA + timedelta(days=2)
+        self.assertTrue(catalogo.actualizar(r, [], {"https://a.bo/1"}, luego, {}, frozenset({"x"}))[0]["is_active"])
+        r = catalogo.actualizar(r, [], set(), luego, {}, frozenset({"x"}))
+        self.assertFalse(r[0]["is_active"])
+        self.assertTrue(catalogo.actualizar(r, [], {"https://a.bo/1"}, luego, {}, frozenset({"x"}))[0]["is_active"])  # volvió a figurar
 
     def test_sobrevive_caida_y_vence(self):
         r = catalogo.actualizar([], [self.job()], set(), AHORA, {})

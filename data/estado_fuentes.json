@@ -1,15 +1,17 @@
 {
- "generated_at": "2026-12-23T23:55:52-04:00",
+ "generated_at": "2026-12-24T07:08:47-04:00",
  "sources": [
   {
    "id": "trabajito",
    "name": "Trabajito",
    "status": "ok",
    "error": null,
-   "jobs_seen": 150,
-   "jobs_read": 150,
-   "seconds": 323.0,
-   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "jobs_seen": 826,
+   "jobs_read": 330,
+   "seconds": 743.0,
+   "jobs_usual": 565,
+   "warning": null,
+   "last_ok_at": "2026-12-24T07:08:47-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -17,10 +19,12 @@
    "name": "TrabajAhora!",
    "status": "ok",
    "error": null,
-   "jobs_seen": 171,
-   "jobs_read": 171,
-   "seconds": 30.7,
-   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "jobs_seen": 180,
+   "jobs_read": 180,
+   "seconds": 48.7,
+   "jobs_usual": 180,
+   "warning": null,
+   "last_ok_at": "2026-12-24T07:08:47-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -30,8 +34,10 @@
    "error": null,
    "jobs_seen": 62,
    "jobs_read": 62,
-   "seconds": 42.6,
-   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "seconds": 42.7,
+   "jobs_usual": 62,
+   "warning": null,
+   "last_ok_at": "2026-12-24T07:08:47-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -41,8 +47,10 @@
    "error": null,
    "jobs_seen": 8,
    "jobs_read": 8,
-   "seconds": 2.3,
-   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "seconds": 2.1,
+   "jobs_usual": 8,
+   "warning": null,
+   "last_ok_at": "2026-12-24T07:08:47-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -51,9 +59,11 @@
    "status": "ok",
    "error": null,
    "jobs_seen": 3,
-   "jobs_read": 3,
-   "seconds": 7.2,
-   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "jobs_read": 0,
+   "seconds": 1.9,
+   "jobs_usual": 3,
+   "warning": null,
+   "last_ok_at": "2026-12-24T07:08:47-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -63,8 +73,10 @@
    "error": null,
    "jobs_seen": 8,
    "jobs_read": 8,
-   "seconds": 1.7,
-   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "seconds": 2.1,
+   "jobs_usual": 8,
+   "warning": null,
+   "last_ok_at": "2026-12-24T07:08:47-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -72,10 +84,12 @@
    "name": "We Work Remotely",
    "status": "ok",
    "error": null,
-   "jobs_seen": 49,
-   "jobs_read": 49,
-   "seconds": 2.0,
-   "last_ok_at": "2026-12-23T23:55:52-04:00",
+   "jobs_seen": 48,
+   "jobs_read": 48,
+   "seconds": 2.5,
+   "jobs_usual": 48,
+   "warning": null,
+   "last_ok_at": "2026-12-24T07:08:47-04:00",
    "failures_in_a_row": 0
   }
  ]

@@ -1,0 +1,155 @@
+{
+ "generated_at": "2026-12-24T07:08:47-04:00",
+ "days": [
+  {
+   "date": "2026-12-24",
+   "active": 1098,
+   "found": 656
+  }
+ ],
+ "salaries": [
+  {
+   "key": "ventas",
+   "label": "Ventas y comercial",
+   "median_bob": 3300,
+   "count": 44
+  },
+  {
+   "key": "logistica",
+   "label": "Logística y transporte",
+   "median_bob": 3300,
+   "count": 14
+  },
+  {
+   "key": "administracion",
+   "label": "Administración",
+   "median_bob": 3300,
+   "count": 8
+  },
+  {
+   "key": "otros",
+   "label": "Otros",
+   "median_bob": 4000,
+   "count": 6
+  },
+  {
+   "key": "seguridad_limpieza",
+   "label": "Seguridad, limpieza y hogar",
+   "median_bob": 3225,
+   "count": 4
+  },
+  {
+   "key": "tecnologia",
+   "label": "Tecnología",
+   "median_bob": 4750,
+   "count": 4
+  },
+  {
+   "key": "atencion_cliente",
+   "label": "Atención al cliente",
+   "median_bob": 3300,
+   "count": 4
+  },
+  {
+   "key": "produccion",
+   "label": "Producción y mantenimiento",
+   "median_bob": 3300,
+   "count": 4
+  },
+  {
+   "key": "ingenieria",
+   "label": "Ingeniería y construcción",
+   "median_bob": 3300,
+   "count": 3
+  },
+  {
+   "key": "contabilidad",
+   "label": "Contabilidad y finanzas",
+   "median_bob": 4000,
+   "count": 3
+  },
+  {
+   "key": "marketing",
+   "label": "Marketing y diseño",
+   "median_bob": 4000,
+   "count": 3
+  }
+ ],
+ "companies": [
+  {
+   "key": "bpo center",
+   "label": "BPO Center",
+   "count": 84
+  },
+  {
+   "key": "farmacorp",
+   "label": "Farmacorp",
+   "count": 45
+  },
+  {
+   "key": "grupo lucky",
+   "label": "Grupo Lucky",
+   "count": 40
+  },
+  {
+   "key": "laboratorios terbol",
+   "label": "Laboratorios Térbol",
+   "count": 22
+  },
+  {
+   "key": "acierta cainco",
+   "label": "Acierta - CAINCO",
+   "count": 19
+  },
+  {
+   "key": "human value",
+   "label": "Human Value",
+   "count": 19
+  },
+  {
+   "key": "grupo pacheco",
+   "label": "Grupo Pacheco",
+   "count": 17
+  },
+  {
+   "key": "nibol",
+   "label": "NIBOL Ltda.",
+   "count": 16
+  },
+  {
+   "key": "idepro",
+   "label": "idepro",
+   "count": 15
+  },
+  {
+   "key": "cruzimex",
+   "label": "Cruzimex Ltda",
+   "count": 13
+  },
+  {
+   "key": "indatta",
+   "label": "Indatta",
+   "count": 13
+  },
+  {
+   "key": "aje group bolivia",
+   "label": "AJE Group Bolivia",
+   "count": 11
+  },
+  {
+   "key": "banco fortaleza",
+   "label": "Banco Fortaleza S.A.",
+   "count": 11
+  },
+  {
+   "key": "coincom",
+   "label": "Coincom SRL",
+   "count": 10
+  },
+  {
+   "key": "crecer ifd",
+   "label": "Crecer IFD",
+   "count": 10
+  }
+ ]
+}

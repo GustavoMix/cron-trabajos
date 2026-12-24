@@ -9,30 +9,43 @@ from typing import Any, Dict, List, Optional, Tuple
 from .texto import norm
 
 CATEGORIAS = [
-    ("tecnologia", "Tecnología", "programador desarrollador developer software sistemas informatica informatico backend frontend fullstack devops data datos qa engineer|soporte tecnico|soporte de ti|soporte ti|automatizacion|help desk|redes y telecomunicaciones|telecomunicaciones|ciberseguridad"),
-    ("salud", "Salud", "medico medica enfermera enfermero enfermeria farmacia farmaceutico bioquimico odontologo fisioterapeuta nutricionista clinica hospital"),
-    ("educacion", "Educación", "docente profesor profesora maestro maestra educador educadora tutor pedagogo catedratico"),
-    ("ventas", "Ventas y comercial", "asesor asesora ventas vendedor vendedora comercial promotor promotora mercaderista preventista sales televentas admisiones|ejecutivo de cuentas"),
-    ("atencion_cliente", "Atención al cliente", "cajero cajera recepcionista azafata azafato|atencion al cliente|atencion cliente|call center|customer support|servicio al cliente|customer service"),
-    ("contabilidad", "Contabilidad y finanzas", "contador contadora contable contabilidad auditor auditora auditoria tributario finanzas financiero tesoreria creditos cobranzas facturacion caja accountant finance trader"),
-    ("marketing", "Marketing y diseño", "marketing publicidad disenador disenadora diseno designer community audiovisual editor writer redactor|redes sociales"),
-    ("ingenieria", "Ingeniería y construcción", "ingeniero ingeniera arquitecto arquitecta construccion topografo geologo geologa electricista albanil soldador minero mineria petrolero|maestro de obra|residente de obra"),
-    ("logistica", "Logística y transporte", "chofer conductor almacen almacenes logistica repartidor delivery mensajero montacarguista distribucion inventarios"),
-    ("gastronomia", "Gastronomía y turismo", "cocinero cocinera cocina gastronomia chef mesero mesera meseros meseras garzon barista bartender hotel restaurante panadero pastelero turismo"),
-    ("legal", "Legal", "abogado abogada juridico juridica|asesor legal|asesora legal|asesoria legal|legal counsel"),
-    ("rrhh", "Recursos humanos", "rrhh reclutador reclutadora|recursos humanos|talento humano"),
-    ("administracion", "Administración", "administrador administradora administrativo administrativa secretaria secretario asistente auxiliar gerente"),
-    ("produccion", "Producción y mantenimiento", "operario operaria produccion inocuidad mecanico mantenimiento planta costurera confeccion tecnico|control de calidad"),
-    ("seguridad_limpieza", "Seguridad, limpieza y hogar", "guardia seguridad limpieza portero sereno niñera hogar"),
-    ("social", "Proyectos y consultorías", "consultor consultora consultoria proyecto proyectos ong cooperacion facilitador"),
+    ("tecnologia", "Tecnología", "programador programadora desarrollador desarrolladora developer software sistemas informatica informatico backend frontend fullstack devops data datos qa engineer technology technical tecnologia ciberseguridad telecomunicaciones ti|soporte tecnico|soporte de ti|automatizacion|help desk|machine learning"),
+    ("salud", "Salud", "medico medica enfermera enfermero enfermeria farmacia farmaceutico farmaceutica bioquimico bioquimica odontologo odontologa fisioterapeuta nutricionista clinica hospital instrumentista laboratorista acupunturista psicologo psicologa"),
+    ("educacion", "Educación", "docente profesor profesora maestro maestra educador educadora tutor tutora pedagogo catedratico parvularia teacher instructor instructora"),
+    ("ventas", "Ventas y comercial", "asesor asesora ventas vendedor vendedora comercial promotor promotora mercaderista preventista sales televentas admisiones reponedor reponedora repositor impulsadora impulsador account kam tienda tiendas distribuidor licoreria libreria ferreteria inmobiliaria|ejecutivo de cuentas|oficial de negocios|relationship manager|business development|vip lead"),
+    ("atencion_cliente", "Atención al cliente", "cajero cajera recepcionista recepcion azafata azafato anfitriona|atencion al cliente|atencion cliente|call center|contact center|atencion telefonica|customer support|servicio al cliente|customer service|customer success"),
+    ("contabilidad", "Contabilidad y finanzas", "contador contadora contable contabilidad auditor auditora auditoria tributario finanzas financiero tesoreria creditos cobranza facturacion caja accountant finance trader costos banca siniestro seguros"),
+    ("marketing", "Marketing y diseño", "marketing publicidad disenador disenadora diseno designer community audiovisual editor writer copywriter redactor redactora creative creativo comunicacion fotografo podcast|redes sociales|productor ejecutivo"),
+    ("ingenieria", "Ingeniería y construcción", "ingeniero ingeniera arquitecto arquitecta construccion topografo geologo geologa electricista albanil soldador soldadora minero mineria petrolero retroexcavadora plomero pintor pintado refaccion ambiental|maestro de obra|residente de obra|obras civiles|obra civil|medio ambiente|estructura metalica"),
+    ("logistica", "Logística y transporte", "chofer conductor conductora almacen logistica repartidor repartidora delivery mensajero montacarguista distribucion inventarios inventario abastecimiento estibador volqueta courier|planificador de demanda"),
+    ("gastronomia", "Gastronomía y turismo", "cocinero cocinera cocina gastronomia chef mesero mesera garzon garzona barista bartender hotel restaurante panadero panadera pastelero pastelera turismo brostero cafeteria parrillero fileteador"),
+    ("legal", "Legal", "abogado abogada juridico juridica|asesor legal|asesora legal|asesoria legal|legal counsel|procurador"),
+    ("rrhh", "Recursos humanos", "rrhh reclutador reclutadora recruiter|recursos humanos|talento humano|desarrollo humano|desarrollo organizacional|human resources"),
+    ("agro", "Agro y veterinaria", "agropecuario agropecuaria agronomo agronoma agronomia ganado ganaderia veterinario veterinaria agricola consignatario avicola"),
+    ("belleza", "Belleza y bienestar", "peluquero peluquera peinadora estilista barbero manicurista maquilladora cosmetologa spa masajista"),
+    ("administracion", "Administración", "administrador administradora administrativo administrativa administracion secretaria secretario asistente auxiliar gerente gerencia supervisor supervisora encargado encargada jefe jefa coordinador coordinadora analista assistant manager office oficina director directora responsable"),
+    ("produccion", "Producción y mantenimiento", "operario operaria operador operadora produccion inocuidad mecanico mecanica electromecanico mantenimiento planta costurera confeccion tecnico tecnica instalador fabrica industrial frialero frialera carpintero armador soladora aparadora|control de calidad|area de calidad|control de procesos"),
+    ("seguridad_limpieza", "Seguridad, limpieza y hogar", "guardia seguridad vigilante limpieza portero portera porter sereno niñera hogar domestica lavanderia mucama"),
+    ("social", "Proyectos y consultorías", "consultor consultora consultoria proyecto ong cooperacion facilitador facilitadora"),
 ]
 ETIQUETAS = {k: e for k, e, _ in CATEGORIAS} | {"otros": "Otros"}
+# Dicen el cargo, no el oficio: solo cuentan si no hay nada más específico.
+GENERICAS = {"administracion", "social", "produccion"}
+
+
+def raices(texto: Optional[str]) -> str:
+    """Normaliza y pasa a singular: "COCINEROS", "Cocinero(a)" y "cocinero" son lo mismo."""
+    def singular(p: str) -> str:
+        if len(p) > 5 and re.search(r"[rlndz]es$", p):
+            return p[:-2]
+        return p[:-1] if len(p) > 4 and p.endswith("s") else p
+    return " ".join(map(singular, norm((texto or "").replace("@", "o")).split()))
 
 
 def _terminos(crudo: str) -> List[str]:
     """Antes del primer '|' cada palabra vale sola; después son frases enteras."""
     sueltas, *frases = crudo.split("|")
-    return [norm(x) for x in sueltas.split() + frases]
+    return list(dict.fromkeys(raices(x) for x in sueltas.split() + frases))
 
 
 REGLAS = [(k, _terminos(p)) for k, _, p in CATEGORIAS]
@@ -42,26 +55,43 @@ def _contiene(texto_norm: str, termino: str) -> bool:
     return f" {termino} " in f" {texto_norm} "
 
 
-def categoria(titulo: str) -> str:
-    """Se decide solo por el título: las descripciones nombran de todo.
-
-    Gana el término que aparece primero: en "Auxiliar contable para clínica"
-    lo que manda es el puesto, no el lugar. "Auxiliar", "asistente" y similares
-    son genéricos y solo cuentan si no hay nada más específico.
-    """
-    t = f" {norm(titulo)} "
-    genericas = {"administracion", "social", "produccion"}
+def _primera(texto: str) -> Optional[Tuple[bool, int, str]]:
+    t = f" {raices(texto)} "
     halladas = []
     for clave, terminos in REGLAS:
         pos = [t.find(f" {x} ") for x in terminos if f" {x} " in t]
         if pos:
-            halladas.append((clave in genericas, min(pos), clave))
-    return min(halladas)[2] if halladas else "otros"
+            halladas.append((clave in GENERICAS, min(pos), clave))
+    return min(halladas) if halladas else None
+
+
+def categoria(titulo: str, descripcion: str = "") -> str:
+    """Manda el título, y en él el término que aparece primero: en "Auxiliar
+    contable para clínica" importa el puesto, no el lugar.
+
+    La descripción nombra de todo, así que solo desempata: si es corta (un
+    clasificado) se lee igual que un título; si es larga, hacen falta dos
+    términos distintos del mismo rubro.
+    """
+    por_titulo = _primera(titulo)
+    if por_titulo and not por_titulo[0]:
+        return por_titulo[2]
+    if len(descripcion) < 260:
+        por_texto = _primera(descripcion)
+        if por_texto and (por_titulo is None or not por_texto[0]):
+            return por_texto[2]
+    elif por_titulo is None:
+        t = raices(descripcion[:900])
+        puntos = [(sum(_contiene(t, x) for x in terminos), clave not in GENERICAS, clave) for clave, terminos in REGLAS]
+        mejor = max(puntos, key=lambda p: p[:2])
+        if mejor[0] >= 2:
+            return mejor[2]
+    return por_titulo[2] if por_titulo else "otros"
 
 
 LUGARES: Dict[str, List[str]] = {
     "La Paz": ["La Paz", "El Alto", "Viacha", "Caranavi", "Achocalla"],
-    "Santa Cruz": ["Santa Cruz de la Sierra", "Santa Cruz", "Montero", "Warnes", "La Guardia", "Camiri", "Puerto Suárez", "San Ignacio de Velasco"],
+    "Santa Cruz": ["Santa Cruz de la Sierra", "Santa Cruz", "Montero", "Warnes", "La Guardia", "Porongo", "Cotoca", "Camiri", "Puerto Suárez", "San Ignacio de Velasco"],
     "Cochabamba": ["Cochabamba", "Quillacollo", "Sacaba", "Tiquipaya", "Colcapirhua", "Villa Tunari", "Punata"],
     "Chuquisaca": ["Sucre", "Chuquisaca", "Monteagudo"],
     "Oruro": ["Oruro", "Huanuni"],
@@ -118,6 +148,7 @@ def _numero(s: str) -> Optional[float]:
 _MONTO = r"(\d[\d.,]*)"
 # "3.500 Bs": solo con separador de miles o la palabra sueldo cerca se confía.
 _SALARIO_ATRAS = re.compile(r"(?:sueldo|salario|pago|ganancia|haber b[aá]sico)[^\d\n]{0,25}(\d[\d.,]*)\s*(bs\b|bob\b|bolivianos|usd\b|\$us|d[oó]lares)", re.I)
+_SUELDO_SUELTO = re.compile(r"(?:sueldo|salario)(?:\s+(?:de|l[ií]quido|mensual|b[aá]sico|fijo))*\s*:?\s*(\d{1,2}[.,]\d{3})(?![\d.,]\d)|(?<![\d.,])(\d{1,2}[.,]\d{3})\s*(?:bs\b|bolivianos)", re.I)
 _SALARIO = re.compile(
     rf"(?P<m>\bbs\.?|\bbob\b|\$us\.?|\busd\b|us\$)\s*{_MONTO}(?:\s*(?:-|–|a|hasta)\s*(?:bs\.?|bob|\$us\.?|usd|us\$)?\s*{_MONTO})?", re.I)
 
@@ -135,6 +166,11 @@ def salario(texto: str) -> Dict[str, Any]:
         a, moneda = _numero(m[1]), "BOB" if m[2].lower().startswith("b") else "USD"
         if a and (1000 if moneda == "BOB" else 150) <= a <= 100000:
             return {"min": a, "max": None, "currency": moneda}
+    # "sueldo 3.030.-" y "1.900 bs": sin moneda o al revés, se exige el punto de los miles.
+    if m := _SUELDO_SUELTO.search(texto or ""):
+        a = _numero(m[1] or m[2])
+        if a and 1000 <= a <= 30000:
+            return {"min": a, "max": None, "currency": "BOB"}
     return {"min": None, "max": None, "currency": None}
 
 
