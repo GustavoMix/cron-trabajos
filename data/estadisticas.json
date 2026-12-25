@@ -1,10 +1,15 @@
 {
- "generated_at": "2026-12-24T19:07:37-04:00",
+ "generated_at": "2026-12-25T05:15:32-04:00",
  "days": [
   {
    "date": "2026-12-24",
    "active": 1191,
    "found": 749
+  },
+  {
+   "date": "2026-12-25",
+   "active": 1146,
+   "found": 2
   }
  ],
  "salaries": [
@@ -79,12 +84,12 @@
   {
    "key": "bpo center",
    "label": "BPO Center",
-   "count": 87
+   "count": 83
   },
   {
    "key": "farmacorp",
    "label": "Farmacorp",
-   "count": 45
+   "count": 40
   },
   {
    "key": "grupo lucky",
@@ -94,7 +99,7 @@
   {
    "key": "laboratorios terbol",
    "label": "Laboratorios Térbol",
-   "count": 22
+   "count": 21
   },
   {
    "key": "nibol",
@@ -132,23 +137,23 @@
    "count": 14
   },
   {
-   "key": "cruzimex",
-   "label": "Cruzimex Ltda",
-   "count": 13
-  },
-  {
    "key": "banco fortaleza",
    "label": "Banco Fortaleza S.A.",
    "count": 12
   },
   {
-   "key": "aje group bolivia",
-   "label": "AJE Group Bolivia",
-   "count": 11
+   "key": "cruzimex",
+   "label": "Cruzimex Ltda",
+   "count": 12
   },
   {
-   "key": "coincom",
-   "label": "Coincom SRL",
+   "key": "aje group bolivia",
+   "label": "AJE Group Bolivia",
+   "count": 10
+  },
+  {
+   "key": "oxford english school",
+   "label": "Oxford English School",
    "count": 10
   }
  ]
