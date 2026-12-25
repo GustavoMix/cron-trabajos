@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T13:17:40-04:00",
+ "generated_at": "2026-12-25T19:05:20-04:00",
  "days": [
   {
    "date": "2026-12-24",
@@ -8,8 +8,8 @@
   },
   {
    "date": "2026-12-25",
-   "active": 1148,
-   "found": 4
+   "active": 1152,
+   "found": 10
   }
  ],
  "salaries": [
@@ -102,11 +102,6 @@
    "count": 21
   },
   {
-   "key": "nibol",
-   "label": "NIBOL Ltda.",
-   "count": 21
-  },
-  {
    "key": "acierta cainco",
    "label": "Acierta - CAINCO",
    "count": 20
@@ -117,9 +112,14 @@
    "count": 20
   },
   {
+   "key": "nibol",
+   "label": "NIBOL Ltda.",
+   "count": 20
+  },
+  {
    "key": "crecer ifd",
    "label": "Crecer IFD",
-   "count": 19
+   "count": 18
   },
   {
    "key": "grupo pacheco",
