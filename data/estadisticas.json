@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T19:05:20-04:00",
+ "generated_at": "2026-12-26T04:51:14-04:00",
  "days": [
   {
    "date": "2026-12-24",
@@ -10,6 +10,11 @@
    "date": "2026-12-25",
    "active": 1152,
    "found": 10
+  },
+  {
+   "date": "2026-12-26",
+   "active": 1103,
+   "found": 2
   }
  ],
  "salaries": [
@@ -17,7 +22,7 @@
    "key": "ventas",
    "label": "Ventas y comercial",
    "median_bob": 3300,
-   "count": 44
+   "count": 43
   },
   {
    "key": "logistica",
@@ -84,7 +89,7 @@
   {
    "key": "bpo center",
    "label": "BPO Center",
-   "count": 83
+   "count": 82
   },
   {
    "key": "farmacorp",
@@ -97,11 +102,6 @@
    "count": 40
   },
   {
-   "key": "laboratorios terbol",
-   "label": "Laboratorios Térbol",
-   "count": 21
-  },
-  {
    "key": "acierta cainco",
    "label": "Acierta - CAINCO",
    "count": 20
@@ -112,9 +112,14 @@
    "count": 20
   },
   {
+   "key": "laboratorios terbol",
+   "label": "Laboratorios Térbol",
+   "count": 20
+  },
+  {
    "key": "nibol",
    "label": "NIBOL Ltda.",
-   "count": 20
+   "count": 19
   },
   {
    "key": "crecer ifd",
@@ -122,14 +127,14 @@
    "count": 18
   },
   {
-   "key": "grupo pacheco",
-   "label": "Grupo Pacheco",
-   "count": 17
-  },
-  {
    "key": "idepro",
    "label": "idepro",
    "count": 15
+  },
+  {
+   "key": "grupo pacheco",
+   "label": "Grupo Pacheco",
+   "count": 14
   },
   {
    "key": "indatta",
@@ -144,17 +149,17 @@
   {
    "key": "cruzimex",
    "label": "Cruzimex Ltda",
-   "count": 12
-  },
-  {
-   "key": "aje group bolivia",
-   "label": "AJE Group Bolivia",
    "count": 10
   },
   {
    "key": "oxford english school",
    "label": "Oxford English School",
    "count": 10
+  },
+  {
+   "key": "aje group bolivia",
+   "label": "AJE Group Bolivia",
+   "count": 9
   }
  ]
 }
