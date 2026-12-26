@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T04:51:14-04:00",
+ "generated_at": "2026-12-26T12:31:57-04:00",
  "sources": [
   {
    "id": "trabajito",
@@ -8,10 +8,10 @@
    "error": null,
    "jobs_seen": 789,
    "jobs_read": 1,
-   "seconds": 81.1,
-   "jobs_usual": 779,
+   "seconds": 82.4,
+   "jobs_usual": 781,
    "warning": null,
-   "last_ok_at": "2026-12-26T04:51:14-04:00",
+   "last_ok_at": "2026-12-26T12:31:57-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -19,12 +19,12 @@
    "name": "TrabajAhora!",
    "status": "ok",
    "error": null,
-   "jobs_seen": 158,
-   "jobs_read": 158,
-   "seconds": 41.0,
-   "jobs_usual": 169,
+   "jobs_seen": 156,
+   "jobs_read": 156,
+   "seconds": 39.4,
+   "jobs_usual": 166,
    "warning": null,
-   "last_ok_at": "2026-12-26T04:51:14-04:00",
+   "last_ok_at": "2026-12-26T12:31:57-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -34,10 +34,10 @@
    "error": null,
    "jobs_seen": 66,
    "jobs_read": 66,
-   "seconds": 41.6,
+   "seconds": 43.0,
    "jobs_usual": 64,
    "warning": null,
-   "last_ok_at": "2026-12-26T04:51:14-04:00",
+   "last_ok_at": "2026-12-26T12:31:57-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -47,10 +47,10 @@
    "error": null,
    "jobs_seen": 8,
    "jobs_read": 8,
-   "seconds": 2.2,
+   "seconds": 2.3,
    "jobs_usual": 8,
    "warning": null,
-   "last_ok_at": "2026-12-26T04:51:14-04:00",
+   "last_ok_at": "2026-12-26T12:31:57-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -60,10 +60,10 @@
    "error": null,
    "jobs_seen": 3,
    "jobs_read": 0,
-   "seconds": 1.8,
+   "seconds": 2.0,
    "jobs_usual": 3,
    "warning": null,
-   "last_ok_at": "2026-12-26T04:51:14-04:00",
+   "last_ok_at": "2026-12-26T12:31:57-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -73,10 +73,10 @@
    "error": null,
    "jobs_seen": 7,
    "jobs_read": 7,
-   "seconds": 1.7,
+   "seconds": 2.0,
    "jobs_usual": 8,
    "warning": null,
-   "last_ok_at": "2026-12-26T04:51:14-04:00",
+   "last_ok_at": "2026-12-26T12:31:57-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -86,10 +86,10 @@
    "error": null,
    "jobs_seen": 47,
    "jobs_read": 47,
-   "seconds": 2.1,
+   "seconds": 2.7,
    "jobs_usual": 48,
    "warning": null,
-   "last_ok_at": "2026-12-26T04:51:14-04:00",
+   "last_ok_at": "2026-12-26T12:31:57-04:00",
    "failures_in_a_row": 0
   }
  ]
