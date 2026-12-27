@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T18:10:38-04:00",
+ "generated_at": "2026-12-26T21:44:14-04:00",
  "days": [
   {
    "date": "2026-12-24",
@@ -13,8 +13,8 @@
   },
   {
    "date": "2026-12-26",
-   "active": 1107,
-   "found": 6
+   "active": 1113,
+   "found": 12
   }
  ],
  "salaries": [
@@ -22,7 +22,7 @@
    "key": "ventas",
    "label": "Ventas y comercial",
    "median_bob": 3300,
-   "count": 43
+   "count": 44
   },
   {
    "key": "logistica",
