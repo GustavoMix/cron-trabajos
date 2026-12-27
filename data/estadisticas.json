@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T21:44:14-04:00",
+ "generated_at": "2026-12-27T05:03:37-04:00",
  "days": [
   {
    "date": "2026-12-24",
@@ -15,6 +15,11 @@
    "date": "2026-12-26",
    "active": 1113,
    "found": 12
+  },
+  {
+   "date": "2026-12-27",
+   "active": 1062,
+   "found": 0
   }
  ],
  "salaries": [
@@ -33,8 +38,8 @@
   {
    "key": "administracion",
    "label": "Administración",
-   "median_bob": 3300,
-   "count": 9
+   "median_bob": 3400,
+   "count": 8
   },
   {
    "key": "otros",
@@ -47,12 +52,6 @@
    "label": "Seguridad, limpieza y hogar",
    "median_bob": 3150,
    "count": 6
-  },
-  {
-   "key": "tecnologia",
-   "label": "Tecnología",
-   "median_bob": 4750,
-   "count": 4
   },
   {
    "key": "atencion_cliente",
@@ -79,6 +78,12 @@
    "count": 3
   },
   {
+   "key": "tecnologia",
+   "label": "Tecnología",
+   "median_bob": 4500,
+   "count": 3
+  },
+  {
    "key": "marketing",
    "label": "Marketing y diseño",
    "median_bob": 4000,
@@ -89,12 +94,7 @@
   {
    "key": "bpo center",
    "label": "BPO Center",
-   "count": 82
-  },
-  {
-   "key": "farmacorp",
-   "label": "Farmacorp",
-   "count": 40
+   "count": 79
   },
   {
    "key": "grupo lucky",
@@ -102,9 +102,9 @@
    "count": 40
   },
   {
-   "key": "acierta cainco",
-   "label": "Acierta - CAINCO",
-   "count": 20
+   "key": "farmacorp",
+   "label": "Farmacorp",
+   "count": 39
   },
   {
    "key": "human value",
@@ -112,9 +112,14 @@
    "count": 20
   },
   {
+   "key": "acierta cainco",
+   "label": "Acierta - CAINCO",
+   "count": 19
+  },
+  {
    "key": "laboratorios terbol",
    "label": "Laboratorios Térbol",
-   "count": 20
+   "count": 19
   },
   {
    "key": "nibol",
@@ -127,23 +132,23 @@
    "count": 18
   },
   {
-   "key": "idepro",
-   "label": "idepro",
-   "count": 15
-  },
-  {
-   "key": "grupo pacheco",
-   "label": "Grupo Pacheco",
-   "count": 14
-  },
-  {
    "key": "indatta",
    "label": "Indatta",
    "count": 14
   },
   {
+   "key": "idepro",
+   "label": "idepro",
+   "count": 13
+  },
+  {
    "key": "banco fortaleza",
    "label": "Banco Fortaleza S.A.",
+   "count": 12
+  },
+  {
+   "key": "grupo pacheco",
+   "label": "Grupo Pacheco",
    "count": 12
   },
   {
