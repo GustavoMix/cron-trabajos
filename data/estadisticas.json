@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T18:32:10-04:00",
+ "generated_at": "2026-12-28T06:00:18-04:00",
  "days": [
   {
    "date": "2026-12-24",
@@ -20,6 +20,11 @@
    "date": "2026-12-27",
    "active": 1062,
    "found": 1
+  },
+  {
+   "date": "2026-12-28",
+   "active": 1063,
+   "found": 41
   }
  ],
  "salaries": [
@@ -38,8 +43,8 @@
   {
    "key": "administracion",
    "label": "Administración",
-   "median_bob": 3400,
-   "count": 8
+   "median_bob": 3500,
+   "count": 7
   },
   {
    "key": "otros",
@@ -52,12 +57,6 @@
    "label": "Seguridad, limpieza y hogar",
    "median_bob": 3150,
    "count": 6
-  },
-  {
-   "key": "atencion_cliente",
-   "label": "Atención al cliente",
-   "median_bob": 3300,
-   "count": 4
   },
   {
    "key": "produccion",
@@ -84,6 +83,12 @@
    "count": 3
   },
   {
+   "key": "atencion_cliente",
+   "label": "Atención al cliente",
+   "median_bob": 3300,
+   "count": 3
+  },
+  {
    "key": "marketing",
    "label": "Marketing y diseño",
    "median_bob": 4000,
@@ -94,47 +99,37 @@
   {
    "key": "bpo center",
    "label": "BPO Center",
-   "count": 79
+   "count": 77
   },
   {
    "key": "grupo lucky",
    "label": "Grupo Lucky",
-   "count": 40
+   "count": 38
   },
   {
    "key": "farmacorp",
    "label": "Farmacorp",
-   "count": 39
+   "count": 34
   },
   {
    "key": "human value",
    "label": "Human Value",
-   "count": 20
+   "count": 19
   },
   {
    "key": "acierta cainco",
    "label": "Acierta - CAINCO",
-   "count": 19
+   "count": 18
   },
   {
    "key": "laboratorios terbol",
    "label": "Laboratorios Térbol",
-   "count": 19
+   "count": 18
   },
   {
    "key": "nibol",
    "label": "NIBOL Ltda.",
-   "count": 19
-  },
-  {
-   "key": "crecer ifd",
-   "label": "Crecer IFD",
-   "count": 18
-  },
-  {
-   "key": "indatta",
-   "label": "Indatta",
-   "count": 14
+   "count": 17
   },
   {
    "key": "idepro",
@@ -142,14 +137,24 @@
    "count": 13
   },
   {
-   "key": "banco fortaleza",
-   "label": "Banco Fortaleza S.A.",
-   "count": 12
+   "key": "indatta",
+   "label": "Indatta",
+   "count": 13
   },
   {
    "key": "grupo pacheco",
    "label": "Grupo Pacheco",
    "count": 12
+  },
+  {
+   "key": "banco fortaleza",
+   "label": "Banco Fortaleza S.A.",
+   "count": 11
+  },
+  {
+   "key": "crecer ifd",
+   "label": "Crecer IFD",
+   "count": 10
   },
   {
    "key": "cruzimex",
