@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T16:56:51-04:00",
+ "generated_at": "2026-12-29T00:17:12-04:00",
  "days": [
   {
    "date": "2026-12-24",
@@ -25,6 +25,11 @@
    "date": "2026-12-28",
    "active": 1132,
    "found": 110
+  },
+  {
+   "date": "2026-12-29",
+   "active": 1112,
+   "found": 9
   }
  ],
  "salaries": [
@@ -32,7 +37,7 @@
    "key": "ventas",
    "label": "Ventas y comercial",
    "median_bob": 3300,
-   "count": 44
+   "count": 43
   },
   {
    "key": "logistica",
@@ -56,19 +61,19 @@
    "key": "seguridad_limpieza",
    "label": "Seguridad, limpieza y hogar",
    "median_bob": 3150,
-   "count": 6
-  },
-  {
-   "key": "atencion_cliente",
-   "label": "Atención al cliente",
-   "median_bob": 3300,
-   "count": 4
+   "count": 5
   },
   {
    "key": "produccion",
    "label": "Producción y mantenimiento",
    "median_bob": 3300,
    "count": 4
+  },
+  {
+   "key": "atencion_cliente",
+   "label": "Atención al cliente",
+   "median_bob": 3300,
+   "count": 3
   },
   {
    "key": "ingenieria",
@@ -99,7 +104,7 @@
   {
    "key": "bpo center",
    "label": "BPO Center",
-   "count": 78
+   "count": 73
   },
   {
    "key": "grupo lucky",
@@ -117,23 +122,23 @@
    "count": 19
   },
   {
-   "key": "acierta cainco",
-   "label": "Acierta - CAINCO",
-   "count": 18
-  },
-  {
    "key": "laboratorios terbol",
    "label": "Laboratorios Térbol",
    "count": 18
   },
   {
-   "key": "nibol",
-   "label": "NIBOL Ltda.",
+   "key": "acierta cainco",
+   "label": "Acierta - CAINCO",
    "count": 17
   },
   {
-   "key": "idepro",
-   "label": "idepro",
+   "key": "nibol",
+   "label": "NIBOL Ltda.",
+   "count": 16
+  },
+  {
+   "key": "banco fortaleza",
+   "label": "Banco Fortaleza S.A.",
    "count": 13
   },
   {
@@ -142,19 +147,19 @@
    "count": 13
   },
   {
-   "key": "banco fortaleza",
-   "label": "Banco Fortaleza S.A.",
-   "count": 12
-  },
-  {
    "key": "grupo pacheco",
    "label": "Grupo Pacheco",
    "count": 12
   },
   {
+   "key": "idepro",
+   "label": "idepro",
+   "count": 12
+  },
+  {
    "key": "batebol",
    "label": "Batebol S.A.",
-   "count": 10
+   "count": 11
   },
   {
    "key": "crecer ifd",

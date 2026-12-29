@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-28T16:56:51-04:00",
+ "generated_at": "2026-12-29T00:17:12-04:00",
  "sources": [
   {
    "id": "trabajito",
    "name": "Trabajito",
    "status": "ok",
    "error": null,
-   "jobs_seen": 745,
-   "jobs_read": 31,
-   "seconds": 184.6,
-   "jobs_usual": 757,
+   "jobs_seen": 727,
+   "jobs_read": 10,
+   "seconds": 90.7,
+   "jobs_usual": 751,
    "warning": null,
-   "last_ok_at": "2026-12-28T16:56:51-04:00",
+   "last_ok_at": "2026-12-29T00:17:12-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -21,10 +21,10 @@
    "error": null,
    "jobs_seen": 152,
    "jobs_read": 152,
-   "seconds": 41.5,
+   "seconds": 42.4,
    "jobs_usual": 150,
    "warning": null,
-   "last_ok_at": "2026-12-28T16:56:51-04:00",
+   "last_ok_at": "2026-12-29T00:17:12-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -37,7 +37,7 @@
    "seconds": 41.1,
    "jobs_usual": 64,
    "warning": null,
-   "last_ok_at": "2026-12-28T16:56:51-04:00",
+   "last_ok_at": "2026-12-29T00:17:12-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -50,7 +50,7 @@
    "seconds": 2.0,
    "jobs_usual": 8,
    "warning": null,
-   "last_ok_at": "2026-12-28T16:56:51-04:00",
+   "last_ok_at": "2026-12-29T00:17:12-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -60,10 +60,10 @@
    "error": null,
    "jobs_seen": 4,
    "jobs_read": 0,
-   "seconds": 2.0,
+   "seconds": 1.7,
    "jobs_usual": 3,
    "warning": null,
-   "last_ok_at": "2026-12-28T16:56:51-04:00",
+   "last_ok_at": "2026-12-29T00:17:12-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -76,7 +76,7 @@
    "seconds": 1.7,
    "jobs_usual": 8,
    "warning": null,
-   "last_ok_at": "2026-12-28T16:56:51-04:00",
+   "last_ok_at": "2026-12-29T00:17:12-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -86,10 +86,10 @@
    "error": null,
    "jobs_seen": 47,
    "jobs_read": 47,
-   "seconds": 2.5,
+   "seconds": 2.1,
    "jobs_usual": 48,
    "warning": null,
-   "last_ok_at": "2026-12-28T16:56:51-04:00",
+   "last_ok_at": "2026-12-29T00:17:12-04:00",
    "failures_in_a_row": 0
   }
  ]
