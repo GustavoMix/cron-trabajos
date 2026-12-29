@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-29T00:17:12-04:00",
+ "generated_at": "2026-12-29T14:10:40-04:00",
  "sources": [
   {
    "id": "trabajito",
    "name": "Trabajito",
    "status": "ok",
    "error": null,
-   "jobs_seen": 727,
-   "jobs_read": 10,
-   "seconds": 90.7,
-   "jobs_usual": 751,
+   "jobs_seen": 747,
+   "jobs_read": 20,
+   "seconds": 116.3,
+   "jobs_usual": 750,
    "warning": null,
-   "last_ok_at": "2026-12-29T00:17:12-04:00",
+   "last_ok_at": "2026-12-29T14:10:40-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -19,12 +19,12 @@
    "name": "TrabajAhora!",
    "status": "ok",
    "error": null,
-   "jobs_seen": 152,
-   "jobs_read": 152,
-   "seconds": 42.4,
-   "jobs_usual": 150,
+   "jobs_seen": 154,
+   "jobs_read": 154,
+   "seconds": 40.7,
+   "jobs_usual": 151,
    "warning": null,
-   "last_ok_at": "2026-12-29T00:17:12-04:00",
+   "last_ok_at": "2026-12-29T14:10:40-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -32,12 +32,12 @@
    "name": "Clasificados Los Tiempos",
    "status": "ok",
    "error": null,
-   "jobs_seen": 62,
-   "jobs_read": 62,
-   "seconds": 41.1,
+   "jobs_seen": 64,
+   "jobs_read": 64,
+   "seconds": 41.9,
    "jobs_usual": 64,
    "warning": null,
-   "last_ok_at": "2026-12-29T00:17:12-04:00",
+   "last_ok_at": "2026-12-29T14:10:40-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -47,10 +47,10 @@
    "error": null,
    "jobs_seen": 8,
    "jobs_read": 8,
-   "seconds": 2.0,
+   "seconds": 2.1,
    "jobs_usual": 8,
    "warning": null,
-   "last_ok_at": "2026-12-29T00:17:12-04:00",
+   "last_ok_at": "2026-12-29T14:10:40-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -58,12 +58,12 @@
    "name": "TopTrabajos",
    "status": "ok",
    "error": null,
-   "jobs_seen": 4,
-   "jobs_read": 0,
-   "seconds": 1.7,
+   "jobs_seen": 5,
+   "jobs_read": 1,
+   "seconds": 3.8,
    "jobs_usual": 3,
    "warning": null,
-   "last_ok_at": "2026-12-29T00:17:12-04:00",
+   "last_ok_at": "2026-12-29T14:10:40-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -76,7 +76,7 @@
    "seconds": 1.7,
    "jobs_usual": 8,
    "warning": null,
-   "last_ok_at": "2026-12-29T00:17:12-04:00",
+   "last_ok_at": "2026-12-29T14:10:40-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -89,7 +89,7 @@
    "seconds": 2.1,
    "jobs_usual": 48,
    "warning": null,
-   "last_ok_at": "2026-12-29T00:17:12-04:00",
+   "last_ok_at": "2026-12-29T14:10:40-04:00",
    "failures_in_a_row": 0
   }
  ]
