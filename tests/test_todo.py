@@ -182,6 +182,71 @@ class Lectura(unittest.TestCase):
         self.assertFalse(fuentes.acepta_bolivia(fuentes.leer_feed(x)[0]["location"]))
 
 
+class Apis(unittest.TestCase):
+    def leer(self, plataforma, cuerpo, codigo_robots=404, **f):
+        self.pedidos = []
+
+        def web(req):
+            if req.url.path == "/robots.txt":
+                return httpx.Response(codigo_robots, text="User-agent: *\nDisallow: /" if codigo_robots == 200 else "")
+            self.pedidos.append(str(req.url))
+            return httpx.Response(200, json=cuerpo)
+        cfg = {"user_agent": "x", "pausa_api_segundos": 0}
+        return asyncio.run(fuentes.leer({"id": "x", "nombre": "ACME", "tipo": "api", "remoto": True, "cuenta": "acme", "plataforma": plataforma, **f},
+                                        cfg, set(), httpx.MockTransport(web)))
+
+    def test_greenhouse(self):
+        def j(titulo, lugar):
+            return {"title": titulo, "absolute_url": f"https://g.io/{titulo}", "location": {"name": lugar}, "content": "&lt;p&gt;Hola &amp;amp; chau&lt;/p&gt;",
+                    "first_published": "2025-01-02T10:00:00-05:00"}
+        r = self.leer("greenhouse", {"jobs": [j("A", "Home based - Americas"), j("B", "Remote - US"), j("Join our Talent Community", "Global"),
+                                              j("Latvian Linguist", "Worldwide"), j("Spanish to German Linguist", "Worldwide"), j("C (Europe)", "Global")]})
+        self.assertEqual([a["title"] for a in r], ["A", "Spanish to German Linguist"])
+        self.assertEqual((r[0]["company"], r[0]["description"], r[0]["en_tablero"], r[0]["remote"]), ("ACME", "Hola & chau", True, True))
+
+    def test_lever_y_ashby_descartan_presencial(self):
+        r = self.leer("lever", [{"text": t, "hostedUrl": f"https://l.co/{t}", "createdAt": 1763586043506, "workplaceType": w, "lists": [],
+                                 "categories": {"location": "Cochabamba, Bolivia", "allLocations": ["Cochabamba, Bolivia"]}} for t, w in (("A", "remote"), ("B", "on-site"))])
+        self.assertEqual([(a["title"], a["published"][:10]) for a in r], [("A", "2025-11-19")])
+        r = self.leer("ashby", {"jobs": [{"title": "A", "jobUrl": "https://a.co/1", "location": "Chile", "secondaryLocations": [{"location": "Bolivia"}], "employmentType": "FullTime",
+                                          "compensation": {"summaryComponents": [{"compensationType": "Salary", "interval": "1 YEAR", "currencyCode": "USD", "minValue": 24000, "maxValue": 36000}]}}]}, 401)
+        self.assertEqual((r[0]["jornada"], r[0]["salary"]), ("Full Time", {"min": 2000, "max": 3000, "currency": "USD"}))
+
+    def test_robots_que_prohibe_se_respeta(self):
+        with self.assertRaises(fuentes.Bloqueado):
+            self.leer("lever", [], 200)
+        self.assertEqual(self.pedidos, [])
+
+    def test_formato_cambiado(self):
+        with self.assertRaisesRegex(ValueError, "formato"):
+            self.leer("greenhouse", {"error": "x"})
+
+    def test_acepta_bolivia(self):
+        for t, si in {"Remote (Global)": 1, "LATAM; Mexico": 1, "Peru / Bolivia": 1, "Anywhere in the world": 1, "Anywhere, US": 0, "Anywhere in the United States": 0, "Remote": 0}.items():
+            self.assertEqual(fuentes.acepta_bolivia(t), bool(si), t)
+
+    def test_titulo_y_sueldo_de_remoto(self):
+        def t(titulo):
+            return catalogo.construir({"title": titulo, "url": "https://a.co/1", "remote": True}, {"id": "a", "nombre": "A", "remoto": True}, AHORA)["title"]
+        self.assertEqual([t("Go Developer - Remote, Latin America"), t("1221 - Editor"), t("PPC Lead | Remote | LATAM Only | 811"), t("Remote Sales Lead")],
+                         ["Go Developer", "Editor", "PPC Lead", "Remote Sales Lead"])
+        self.assertEqual(cl.salario("USD 120,000 - 150,000"), {"min": 10000, "max": 12500, "currency": "USD"})
+        self.assertEqual(en.experiencia("5-7+ years of professional software engineering experience"), 60)
+
+    def test_tablero_vale_mientras_figure(self):
+        cfg, f = {}, {"id": "a", "nombre": "A", "remoto": True}
+        a = {"title": "Dev", "company": "A", "url": "https://a.co/1", "remote": True, "published": "2024-01-02", "en_tablero": True}
+        r = catalogo.actualizar([], [catalogo.construir(a, f, AHORA)], set(), AHORA, cfg, frozenset({"a"}))
+        self.assertTrue(r[0]["is_active"])
+        r = catalogo.actualizar(r, [], set(), AHORA + timedelta(hours=30), cfg, frozenset({"a"}))
+        self.assertFalse(r[0]["is_active"])
+        self.assertEqual(catalogo.actualizar(r, [], set(), AHORA + timedelta(days=8), cfg), [])
+
+    def test_limitar(self):
+        jobs = [{"id": i, "sources": [{"id": s}]} for i, s in enumerate("aabaa")]
+        self.assertEqual([j["id"] for j in catalogo.limitar(jobs, {"a": 3})], [0, 1, 2, 3])
+
+
 class Historial(unittest.TestCase):
     def job(self, url="https://a.bo/1", **k):
         return catalogo.construir({"title": "Chofer", "company": "ACME", "location": "La Paz", "url": url, **k}, F, AHORA)

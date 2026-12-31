@@ -6,6 +6,7 @@
 #   tarjetas  todo sale del listado, con selectores CSS; no abre los avisos.
 #             Un campo es un selector, o {css, regex} para quedarse con una parte
 #   rss       cualquier feed RSS o Atom
+#   api       API pública de una bolsa o del tablero de una empresa (trabajos/apis.py)
 #
 # Opciones: `contenido` (CSS del texto del aviso), `listado_completo` (retirar lo que
 # deja de figurar) y `descripcion_jsonld` (descripciones publicadas junto al listado).
@@ -16,7 +17,8 @@ settings:
   user_agent: "TrabajosBoliviaBot/1.0 (agregador de empleos; respeta robots.txt)"
   timeout_segundos: 20
   pausa_segundos: 1.5          # entre pedidos al mismo sitio
-  fuentes_en_paralelo: 5
+  pausa_api_segundos: 1        # entre pedidos al mismo servidor de API
+  fuentes_en_paralelo: 12      # a un mismo servidor nunca se le pide de a dos
   dias_sin_fecha_limite: 30    # vigencia de un aviso que no dice cuándo cierra
   dias_conservar_vencidos: 3
   horas_nuevo: 48              # cuánto tiempo lleva la marca "nuevo"
@@ -99,6 +101,94 @@ sources:
     tipo: rss
     urls: ["https://weworkremotely.com/remote-jobs.rss"]
     remoto: true
+
+  # ── Remoto internacional ──────────────────────────────────────────────
+  # Solo se guardan los avisos que aceptan gente en Bolivia, Latinoamérica o todo el mundo.
+
+  - id: himalayas
+    nombre: "Himalayas"
+    tipo: api
+    plataforma: himalayas
+    remoto: true
+    paginas: 10              # 20 avisos por página, los más nuevos
+    max_vigentes: 400
+
+  - id: getonbrd
+    nombre: "Get on Board"
+    tipo: api
+    plataforma: getonbrd
+    remoto: true
+
+  - id: jobicy
+    nombre: "Jobicy"
+    tipo: api
+    plataforma: jobicy
+    remoto: true
+
+  - id: workingnomads
+    nombre: "Working Nomads"
+    tipo: api
+    plataforma: workingnomads
+    remoto: true
+
+  - id: remoteok
+    nombre: "Remote OK"
+    tipo: api
+    plataforma: remoteok
+    remoto: true
+
+  - id: hackernews
+    nombre: "Hacker News: Who is hiring"
+    tipo: api
+    plataforma: hackernews
+    remoto: true
+
+  # Tableros oficiales de empresas. Para sumar una: su nombre en la dirección de
+  # job-boards.greenhouse.io/NOMBRE, jobs.lever.co/NOMBRE o jobs.ashbyhq.com/NOMBRE.
+  - {id: canonical, nombre: "Canonical", tipo: api, plataforma: greenhouse, cuenta: canonical, remoto: true, max_vigentes: 60}
+  - {id: sezzle, nombre: "Sezzle", tipo: api, plataforma: greenhouse, cuenta: sezzle, remoto: true, max_vigentes: 60}
+  - {id: okx, nombre: "OKX", tipo: api, plataforma: greenhouse, cuenta: okx, remoto: true, max_vigentes: 60}
+  - {id: consensys, nombre: "Consensys", tipo: api, plataforma: greenhouse, cuenta: consensys, remoto: true, max_vigentes: 60}
+  - {id: launchpotato, nombre: "Launch Potato", tipo: api, plataforma: greenhouse, cuenta: launchpotato, remoto: true, max_vigentes: 60}
+  - {id: defuselabs, nombre: "Defuse Labs", tipo: api, plataforma: greenhouse, cuenta: defuselabs, remoto: true, max_vigentes: 60}
+  - {id: freshprints, nombre: "Fresh Prints", tipo: api, plataforma: greenhouse, cuenta: freshprints, remoto: true, max_vigentes: 60}
+  - {id: cookunity, nombre: "CookUnity", tipo: api, plataforma: greenhouse, cuenta: cookunity, remoto: true, max_vigentes: 60}
+  - {id: customerio, nombre: "Customer.io", tipo: api, plataforma: greenhouse, cuenta: customerio, remoto: true, max_vigentes: 60}
+  - {id: bybit, nombre: "Bybit", tipo: api, plataforma: greenhouse, cuenta: bybit, remoto: true, max_vigentes: 60}
+  - {id: aptoslabs, nombre: "Aptos Labs", tipo: api, plataforma: greenhouse, cuenta: aptoslabs, remoto: true, max_vigentes: 60}
+  - {id: brave, nombre: "Brave", tipo: api, plataforma: greenhouse, cuenta: brave, remoto: true, max_vigentes: 60}
+  - {id: bluelightconsulting, nombre: "Blue Light Consulting", tipo: api, plataforma: lever, cuenta: bluelightconsulting, remoto: true, max_vigentes: 60}
+  - {id: metabase, nombre: "Metabase", tipo: api, plataforma: lever, cuenta: metabase, remoto: true, max_vigentes: 60}
+  - {id: toptal, nombre: "Toptal", tipo: api, plataforma: lever, cuenta: toptal, remoto: true, max_vigentes: 60}
+  - {id: superside, nombre: "Superside", tipo: api, plataforma: lever, cuenta: superside, remoto: true, max_vigentes: 60}
+  - {id: weloglobal, nombre: "Welo Global", tipo: api, plataforma: lever, cuenta: weloglobal, remoto: true, max_vigentes: 60}
+  - {id: airtm, nombre: "Airtm", tipo: api, plataforma: lever, cuenta: airtm, remoto: true, max_vigentes: 60}
+  - {id: muttdata, nombre: "Mutt Data", tipo: api, plataforma: lever, cuenta: muttdata, remoto: true, max_vigentes: 60}
+  - {id: doola, nombre: "doola", tipo: api, plataforma: lever, cuenta: doola, remoto: true, max_vigentes: 60}
+  - {id: luxurypresence, nombre: "Luxury Presence", tipo: api, plataforma: lever, cuenta: luxurypresence, remoto: true, max_vigentes: 60}
+  - {id: distru, nombre: "Distru", tipo: api, plataforma: lever, cuenta: distru, remoto: true, max_vigentes: 60}
+  - {id: omnisend, nombre: "Omnisend", tipo: api, plataforma: lever, cuenta: omnisend, remoto: true, max_vigentes: 60}
+  - {id: lodgify, nombre: "Lodgify", tipo: api, plataforma: lever, cuenta: lodgify, remoto: true, max_vigentes: 60}
+  - {id: supabase, nombre: "Supabase", tipo: api, plataforma: ashby, cuenta: supabase, remoto: true, max_vigentes: 60}
+  - {id: resend, nombre: "Resend", tipo: api, plataforma: ashby, cuenta: resend, remoto: true, max_vigentes: 60}
+  - {id: clickhouse, nombre: "ClickHouse", tipo: api, plataforma: ashby, cuenta: clickhouse, remoto: true, max_vigentes: 60}
+  - {id: railway, nombre: "Railway", tipo: api, plataforma: ashby, cuenta: railway, remoto: true, max_vigentes: 60}
+  - {id: clipboard, nombre: "Clipboard", tipo: api, plataforma: ashby, cuenta: clipboard, remoto: true, max_vigentes: 60}
+  - {id: oyster, nombre: "Oyster", tipo: api, plataforma: ashby, cuenta: oyster, remoto: true, max_vigentes: 60}
+  - {id: hirehangar, nombre: "Hire Hangar", tipo: api, plataforma: ashby, cuenta: hirehangar, remoto: true, max_vigentes: 60}
+  - {id: aptura, nombre: "Aptura", tipo: api, plataforma: ashby, cuenta: aptura, remoto: true, max_vigentes: 60}
+  - {id: truelogic, nombre: "Truelogic", tipo: api, plataforma: ashby, cuenta: truelogic, remoto: true, max_vigentes: 60}
+  - {id: revenuecat, nombre: "RevenueCat", tipo: api, plataforma: ashby, cuenta: revenuecat, remoto: true, max_vigentes: 60}
+  - {id: oneleet, nombre: "Oneleet", tipo: api, plataforma: ashby, cuenta: oneleet, remoto: true, max_vigentes: 60}
+  - {id: river, nombre: "River", tipo: api, plataforma: ashby, cuenta: river, remoto: true, max_vigentes: 60}
+  - {id: finch, nombre: "Finch", tipo: api, plataforma: ashby, cuenta: finch, remoto: true, max_vigentes: 60}
+  - {id: trm-labs, nombre: "TRM Labs", tipo: api, plataforma: ashby, cuenta: trm-labs, remoto: true, max_vigentes: 60}
+  - {id: the-studio, nombre: "The Studio", tipo: api, plataforma: ashby, cuenta: the-studio, remoto: true, max_vigentes: 60}
+  - {id: addi, nombre: "Addi", tipo: api, plataforma: ashby, cuenta: addi, remoto: true, max_vigentes: 60}
+  - {id: aleph, nombre: "Aleph", tipo: api, plataforma: ashby, cuenta: aleph, remoto: true, max_vigentes: 60}
+  - {id: trust-wallet, nombre: "Trust Wallet", tipo: api, plataforma: ashby, cuenta: trust-wallet, remoto: true, max_vigentes: 60}
+  - {id: percona, nombre: "Percona", tipo: api, plataforma: ashby, cuenta: percona, remoto: true, max_vigentes: 60}
+  - {id: gdi, nombre: "GDI", tipo: api, plataforma: ashby, cuenta: GDI, remoto: true, max_vigentes: 60}
 
   # Rechaza a todos los bots (HTTP 403). Queda anotada para no reintentarla.
   - id: computrabajo

@@ -35,6 +35,7 @@ async def correr(config: Path, out: Path, solo: set, transporte=None, ahora=None
     conocidas = {s["url"] for j in previos for s in j["sources"]} | set(descartadas)
     ruta_estado = out / "estado_fuentes.json"
     anterior = {e["id"]: e for e in json.loads(ruta_estado.read_text(encoding="utf-8"))["sources"]} if ruta_estado.exists() else {}
+    compartido: dict = {}
     turno = asyncio.Semaphore(cfg.get("fuentes_en_paralelo", 5))
 
     async def una(f):
@@ -42,7 +43,7 @@ async def correr(config: Path, out: Path, solo: set, transporte=None, ahora=None
             t = time.monotonic()
             crudos, estado, error = [], "ok", None
             try:
-                crudos = await fuentes.leer(f, cfg, conocidas, transporte)
+                crudos = await fuentes.leer(f, cfg, conocidas, transporte, compartido)
             except fuentes.Bloqueado as e:
                 estado, error = "bloqueada", str(e)
             except Exception as e:  # una fuente rota no debe voltear a las demás
@@ -66,6 +67,7 @@ async def correr(config: Path, out: Path, solo: set, transporte=None, ahora=None
     res = await asyncio.gather(*(una(f) for f in activas))
     jobs = catalogo.actualizar(previos, [n for r in res for n in r[1]], set().union(*(r[0] for r in res)), ahora, cfg,
                                frozenset(f["id"] for f in activas if f.get("completo")))
+    jobs = catalogo.limitar(jobs, {f["id"]: f["max_vigentes"] for f in activas if f.get("max_vigentes")})
     # Los vencidos se olvidan, pero su URL se recuerda un tiempo: hay sitios que
     # los siguen listando y se bajarían de nuevo en cada corrida.
     vigentes = {s["url"] for j in jobs for s in j["sources"]}

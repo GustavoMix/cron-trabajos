@@ -25,9 +25,16 @@ def _iso(d: Optional[datetime]) -> Optional[str]:
 CONFIDENCIAL = re.compile(r"confiden[ct]ial|importante empresa|empresa (?:importante|l[ií]der|reservada)|^(?:n/?a|-+)$", re.I)
 
 
+# "Senior Developer - Remote, Latin America": en un remoto, la cola no dice nada nuevo.
+_COLA_REMOTO = re.compile(r"\s*(?:[-–—|,]\s*|\()(?:100% |fully )?remote\b(?:[\s,:/&|()-]|only|worldwide|global|latam|latin america|south america|americas|anywhere)*$", re.I)
+
+
 def construir(a: Dict[str, Any], f: Dict[str, Any], ahora: datetime) -> Dict[str, Any]:
     tz, desc = ahora.tzinfo, a.get("description") or ""
     titulo = " ".join(a["title"].split())
+    if f.get("remoto"):
+        titulo = re.sub(r"^\d{3,5} - |\s*\|\s*(?:100% )?remote\b.*$|^\[(?:latam|remote)\]\s*-?\s*", "", titulo, flags=re.I) or titulo
+        titulo, desc = _COLA_REMOTO.sub("", titulo) or titulo, desc[:3000]
     empresa = (a.get("company") or "").strip() or None
     if empresa and CONFIDENCIAL.search(empresa):
         empresa = None  # si no, todos los "confidencial" parecerían la misma empresa
@@ -55,6 +62,7 @@ def construir(a: Dict[str, Any], f: Dict[str, Any], ahora: datetime) -> Dict[str
         "published_at": _iso(pub), "published_at_ms": _ms(pub),
         "expires_at": _iso(cierra), "expires_at_ms": _ms(cierra),
         "url": a["url"], "sources": [{"id": f["id"], "name": f["nombre"], "url": a["url"]}],
+        "en_tablero": bool(a.get("en_tablero")),
         "vacancies": int(a["vacancies"]) if str(a.get("vacancies") or "").isdigit() else None,
     })
 
@@ -144,7 +152,9 @@ def tiempo(j: Dict[str, Any], ahora: datetime, cfg: Dict[str, Any]) -> Optional[
     primera = fecha(j["first_seen_at"], tz)
     inicio = fecha(j.get("published_at"), tz) or primera
     limite = fecha(j.get("expires_at"), tz)
-    corte = limite or inicio + timedelta(days=cfg.get("dias_sin_fecha_limite", 30))
+    # Las empresas dejan abierta una vacante por meses: vale mientras figure en su tablero.
+    corte = limite or (fecha(j["last_seen_at"], tz) + timedelta(days=3) if j.get("en_tablero")
+                       else inicio + timedelta(days=cfg.get("dias_sin_fecha_limite", 30)))
     if ahora > corte + timedelta(days=cfg.get("dias_conservar_vencidos", 3)):
         return None
     j["is_active"] = ahora <= corte
@@ -157,6 +167,20 @@ def tiempo(j: Dict[str, Any], ahora: datetime, cfg: Dict[str, Any]) -> Optional[
     dias = (ahora.date() - inicio.date()).days
     j["published_label"] = "Hoy" if dias <= 0 else "Ayer" if dias == 1 else f"Hace {dias} días"
     return j
+
+
+def limitar(jobs: List[Dict[str, Any]], topes: Dict[str, int]) -> List[Dict[str, Any]]:
+    """De las bolsas enormes se guardan los avisos más nuevos: el archivo lo baja un teléfono."""
+    cuenta: Dict[str, int] = {}
+    salida = []
+    for j in jobs:  # ya vienen ordenados, del más nuevo al más viejo
+        ids = {s["id"] for s in j["sources"]}
+        if len(ids) == 1 and (tope := topes.get(i := next(iter(ids)))):
+            cuenta[i] = cuenta.get(i, 0) + 1
+            if cuenta[i] > tope:
+                continue
+        salida.append(j)
+    return salida
 
 
 def ordenar(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

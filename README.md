@@ -31,6 +31,8 @@ Los campos están en [docs/FORMATO_JSON.md](docs/FORMATO_JSON.md).
 | Trabajópolis | Solo los destacados de la portada: el resto pide verificación anti-robot |
 | TopTrabajos | Avisos de Bolivia |
 | Remotive, We Work Remotely | Remotos que aceptan gente en Bolivia |
+| Himalayas, Get on Board, Jobicy, Working Nomads, Remote OK, Hacker News | Bolsas de trabajo remoto, por su API pública |
+| Tableros de 44 empresas (Canonical, Supabase, Truelogic, Blue Light, Hire Hangar…) | API oficial de Greenhouse, Lever y Ashby |
 | Computrabajo | Desactivada: rechaza a todos los bots |
 
 El lector se identifica, respeta `robots.txt` y `Crawl-delay`, y si un sitio lo bloquea no insiste.
@@ -56,3 +58,11 @@ python -m unittest discover -s tests -t .
 ```
 
 Para agregar un sitio, sumá un bloque en `config/sources.yaml`; ahí se explica cada tipo.
+
+## Trabajo remoto internacional
+
+- Solo entra un aviso si su ubicación dice Bolivia, Latinoamérica, Américas o todo el mundo. Un "Remote" a secas no alcanza.
+- Se dejan afuera los que piden otro idioma (alemán, japonés…) y los que solo juntan currículums.
+- Los sueldos anuales en dólares se pasan a mensuales. Los avisos en inglés llevan la etiqueta "Inglés".
+- Un aviso del tablero de una empresa vale mientras siga publicado ahí.
+- Para sumar una empresa alcanza una línea en `config/sources.yaml`.

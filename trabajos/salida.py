@@ -39,7 +39,7 @@ def _empresas(jobs) -> List[Dict[str, Any]]:
     """Las que más publican. "ACME SRL" y "Acme S.R.L." cuentan juntas."""
     grupos: Dict[str, Counter] = defaultdict(Counter)
     for j in jobs:
-        if j["company"]:
+        if j["company"] and j["modality"] != "remoto":  # interesan las de acá
             grupos[re.sub(r" (?:s ?r ?l|s ?a|ltda)$", "", norm(j["company"]))][j["company"]] += 1
     mayores = sorted(grupos.items(), key=lambda g: (-g[1].total(), g[0]))
     return [{"key": k, "label": n.most_common(1)[0][0], "count": n.total()} for k, n in mayores[:15] if n.total() > 1]

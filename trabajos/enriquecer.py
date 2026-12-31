@@ -112,7 +112,8 @@ _NUM = {"un": 1, "una": 1, "uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 
 _N = r"(\d{1,2}|un[ao]?|dos|tres|cuatro|cinco|seis)\s*\+?\s*(?:\([^)]{1,10}\)\s*)?(?:o m[aá]s\s+)?(a[ñn]o|mes|year)\w*"
 _SIN_EXP = re.compile(r"\b(?:con o |c/)?sin (?:necesidad de )?experiencia|\bc/s experiencia|no (?:se )?(?:requiere|necesita|es necesari[ao])[^.\n]{0,20}experiencia"
                       r"|experiencia no (?:es )?(?:necesaria|requerida|indispensable)|no experience (?:required|needed)", re.I)
-_EXP = [re.compile(rf"\b{_N}\s+(?:de\s+|of\s+)?(?:\w+\s+){{0,2}}?experienc", re.I),
+_EXP = [re.compile(r"\b(\d{1,2})\s*\+?\s*(?:(?:-|–|to)\s*\d{1,2}\s*\+?\s*)?(year)s?\b[^.\n]{0,60}?\bexperience", re.I),
+        re.compile(rf"\b{_N}\s+(?:de\s+|of\s+)?(?:\w+\s+){{0,2}}?experienc", re.I),
         re.compile(rf"\bexperiencia\b[^.\n\d]{{0,70}}?\b{_N}", re.I)]
 
 
@@ -216,6 +217,12 @@ def resumen(tit: str, d: str, largo: int = 150) -> Optional[str]:
     return t[:1].upper() + t[1:]
 
 
+def en_ingles(d: str) -> bool:
+    """Un aviso escrito en inglés pide inglés, aunque no lo aclare."""
+    p = norm(d[:1500]).split()
+    return len(p) > 30 and sum(x in {"the", "and", "you", "with", "our", "for", "we", "of", "to"} for x in p) > len(p) * 0.12
+
+
 def enriquecer(j: Dict[str, Any]) -> Dict[str, Any]:
     d = j["description"] = descripcion(j["description"])
     partes = j["title"].split(" · ")
@@ -232,6 +239,8 @@ def enriquecer(j: Dict[str, Any]) -> Dict[str, Any]:
     meses = experiencia(todo)
     j["experience_months"], j["experience_label"] = meses, etiqueta_experiencia(meses)
     j["requirements"], j["benefits"] = marcas(REQUISITOS, todo), marcas(BENEFICIOS, todo)
+    if en_ingles(d) and "Inglés" not in j["requirements"]:
+        j["requirements"] = ["Inglés", *j["requirements"]][:6]
     j["contact"] = None if j["modality"] == "remoto" and not j["department"] else contacto(d)
     j["summary"] = resumen(j["title"], d)
     j.setdefault("vacancies", None)

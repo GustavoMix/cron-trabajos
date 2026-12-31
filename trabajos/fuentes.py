@@ -11,6 +11,7 @@ from urllib.robotparser import RobotFileParser
 import httpx
 from bs4 import BeautifulSoup
 
+from .apis import api
 from .enriquecer import titulo_de
 from .texto import limpiar_html, norm
 
@@ -22,13 +23,18 @@ class Bloqueado(Exception):
 class Cliente:
     """HTTP con pausas, reintentos y robots.txt. Uno por fuente."""
 
-    def __init__(self, cfg: Dict[str, Any], transporte=None):
-        self.pausa = cfg.get("pausa_segundos", 1.5)
+    def __init__(self, cfg: Dict[str, Any], transporte=None, compartido: Optional[Dict[str, Dict]] = None, es_api: bool = False):
+        self.pausa = cfg.get("pausa_api_segundos", 1) if es_api else cfg.get("pausa_segundos", 1.5)
+        self.es_api = es_api
         self.ua = cfg["user_agent"]
         self.http = httpx.AsyncClient(
             headers={"User-Agent": self.ua, "Accept-Language": "es-BO,es;q=0.9"},
             timeout=cfg.get("timeout_segundos", 20), follow_redirects=True, transport=transporte)
-        self.robots: Dict[str, RobotFileParser] = {}
+        # Varias fuentes pueden vivir en el mismo servidor: robots.txt se lee una vez
+        # y los pedidos van de a uno, así la pausa vale para todas juntas.
+        compartido = compartido if compartido is not None else {}
+        self.robots: Dict[str, RobotFileParser] = compartido.setdefault("robots", {})
+        self.candados: Dict[str, asyncio.Lock] = compartido.setdefault("candados", {})
 
     async def _permitido(self, url: str) -> bool:
         p = urlsplit(url)
@@ -36,7 +42,9 @@ class Cliente:
         if base not in self.robots:
             rp = RobotFileParser()
             r = await self.http.get(base + "/robots.txt")
-            if r.status_code in (401, 403) or r.status_code >= 500:
+            # En una API pública, 401/403 en robots.txt es que ese archivo no existe
+            # (RFC 9309, 2.3.1.3). En una página web se lee como un "no".
+            if r.status_code in (401, 403) and not self.es_api or r.status_code >= 500:
                 rp.disallow_all = True
             elif r.status_code >= 400:
                 rp.allow_all = True
@@ -49,12 +57,18 @@ class Cliente:
         return self.robots[base].can_fetch(self.ua, url)
 
     async def get(self, url: str, params=None) -> httpx.Response:
+        async with self.candados.setdefault(urlsplit(url).netloc, asyncio.Lock()):
+            return await self._get(url, params)
+
+    async def _get(self, url: str, params=None) -> httpx.Response:
+        if params:  # robots.txt también habla de parámetros
+            url, params = str(httpx.URL(url, params=params)), None
         if not await self._permitido(url):
             raise Bloqueado("robots.txt no lo permite")
         for intento in range(3):
             await asyncio.sleep(self.pausa * (1 + 2 * intento))
             try:
-                r = await self.http.get(url, params=params)
+                r = await self.http.get(url)
             except httpx.TransportError:
                 if intento == 2:
                     raise
@@ -322,19 +336,20 @@ async def rss(c: Cliente, f: Dict[str, Any], conocidas: set) -> List[Dict[str, A
 
 
 # Un remoto "solo EE. UU." no le sirve a alguien en Bolivia.
-_ABIERTO = ("worldwide", "anywhere", "latam", "latin america", "south america", "americas", "bolivia")
+_ABIERTO = ("worldwide", "world wide", "anywhere", "global", "latam", "latin america", "south america", "americas", "latinoamerica", "bolivia")
 
 
 def acepta_bolivia(ubicacion: Optional[str]) -> bool:
-    t = norm(ubicacion)
+    # "Anywhere in the United States" no es cualquier lugar.
+    t = re.sub(r"\banywhere (?:in (?!the world|latam|latin|south america|the americas)|usa?\b)", "", norm(ubicacion))
     return any(f" {x} " in f" {t} " for x in _ABIERTO)
 
 
-LECTORES = {"html": html, "tarjetas": tarjetas, "rss": rss}
+LECTORES = {"html": html, "tarjetas": tarjetas, "rss": rss, "api": api}
 
 
-async def leer(f: Dict[str, Any], cfg: Dict[str, Any], conocidas: set, transporte=None) -> List[Dict[str, Any]]:
-    c = Cliente(cfg, transporte)
+async def leer(f: Dict[str, Any], cfg: Dict[str, Any], conocidas: set, transporte=None, compartido=None) -> List[Dict[str, Any]]:
+    c = Cliente(cfg, transporte, compartido, f["tipo"] == "api")
     try:
         avisos = await LECTORES[f["tipo"]](c, f, conocidas)
     finally:
