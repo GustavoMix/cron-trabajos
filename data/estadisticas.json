@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T14:10:40-04:00",
+ "generated_at": "2026-12-31T14:53:11-04:00",
  "days": [
   {
    "date": "2026-12-24",
@@ -30,6 +30,11 @@
    "date": "2026-12-29",
    "active": 1149,
    "found": 49
+  },
+  {
+   "date": "2026-12-31",
+   "active": 1261,
+   "found": 157
   }
  ],
  "salaries": [
@@ -37,7 +42,7 @@
    "key": "ventas",
    "label": "Ventas y comercial",
    "median_bob": 3300,
-   "count": 43
+   "count": 44
   },
   {
    "key": "logistica",
@@ -46,15 +51,21 @@
    "count": 15
   },
   {
-   "key": "administracion",
-   "label": "Administración",
-   "median_bob": 3500,
+   "key": "otros",
+   "label": "Otros",
+   "median_bob": 3300,
+   "count": 10
+  },
+  {
+   "key": "seguridad_limpieza",
+   "label": "Seguridad, limpieza y hogar",
+   "median_bob": 3150,
    "count": 7
   },
   {
-   "key": "otros",
-   "label": "Otros",
-   "median_bob": 3500,
+   "key": "administracion",
+   "label": "Administración",
+   "median_bob": 3300,
    "count": 7
   },
   {
@@ -64,27 +75,15 @@
    "count": 5
   },
   {
-   "key": "seguridad_limpieza",
-   "label": "Seguridad, limpieza y hogar",
-   "median_bob": 3150,
-   "count": 5
-  },
-  {
-   "key": "produccion",
-   "label": "Producción y mantenimiento",
-   "median_bob": 3300,
+   "key": "contabilidad",
+   "label": "Contabilidad y finanzas",
+   "median_bob": 4000,
    "count": 4
   },
   {
    "key": "ingenieria",
    "label": "Ingeniería y construcción",
    "median_bob": 3300,
-   "count": 3
-  },
-  {
-   "key": "contabilidad",
-   "label": "Contabilidad y finanzas",
-   "median_bob": 4000,
    "count": 3
   },
   {
@@ -104,7 +103,7 @@
   {
    "key": "bpo center",
    "label": "BPO Center",
-   "count": 71
+   "count": 72
   },
   {
    "key": "farmacorp",
@@ -114,17 +113,17 @@
   {
    "key": "grupo lucky",
    "label": "Grupo Lucky",
-   "count": 39
+   "count": 37
   },
   {
-   "key": "human value",
-   "label": "Human Value",
-   "count": 20
+   "key": "indatta",
+   "label": "Indatta",
+   "count": 23
   },
   {
-   "key": "laboratorios terbol",
-   "label": "Laboratorios Térbol",
-   "count": 18
+   "key": "nibol",
+   "label": "NIBOL Ltda.",
+   "count": 22
   },
   {
    "key": "acierta cainco",
@@ -132,34 +131,34 @@
    "count": 17
   },
   {
-   "key": "indatta",
-   "label": "Indatta",
-   "count": 15
+   "key": "human value",
+   "label": "Human Value",
+   "count": 17
   },
   {
-   "key": "nibol",
-   "label": "NIBOL Ltda.",
-   "count": 15
-  },
-  {
-   "key": "banco fortaleza",
-   "label": "Banco Fortaleza S.A.",
-   "count": 13
+   "key": "laboratorios terbol",
+   "label": "Laboratorios Térbol",
+   "count": 17
   },
   {
    "key": "grupo pacheco",
    "label": "Grupo Pacheco",
-   "count": 12
+   "count": 13
   },
   {
    "key": "idepro",
    "label": "idepro",
+   "count": 13
+  },
+  {
+   "key": "banco fortaleza",
+   "label": "Banco Fortaleza S.A.",
    "count": 12
   },
   {
-   "key": "aje group bolivia",
-   "label": "AJE Group Bolivia",
-   "count": 11
+   "key": "crecer ifd",
+   "label": "Crecer IFD",
+   "count": 12
   },
   {
    "key": "batebol",
@@ -172,8 +171,8 @@
    "count": 11
   },
   {
-   "key": "crecer ifd",
-   "label": "Crecer IFD",
+   "key": "oxford english school",
+   "label": "Oxford English School",
    "count": 10
   }
  ]

@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-29T14:10:40-04:00",
+ "generated_at": "2026-12-31T14:53:11-04:00",
  "sources": [
   {
    "id": "trabajito",
    "name": "Trabajito",
    "status": "ok",
    "error": null,
-   "jobs_seen": 747,
-   "jobs_read": 20,
-   "seconds": 116.3,
-   "jobs_usual": 750,
+   "jobs_seen": 801,
+   "jobs_read": 73,
+   "seconds": 234.5,
+   "jobs_usual": 760,
    "warning": null,
-   "last_ok_at": "2026-12-29T14:10:40-04:00",
+   "last_ok_at": "2026-12-31T14:53:11-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -19,12 +19,12 @@
    "name": "TrabajAhora!",
    "status": "ok",
    "error": null,
-   "jobs_seen": 154,
-   "jobs_read": 154,
-   "seconds": 40.7,
+   "jobs_seen": 152,
+   "jobs_read": 152,
+   "seconds": 41.3,
    "jobs_usual": 151,
    "warning": null,
-   "last_ok_at": "2026-12-29T14:10:40-04:00",
+   "last_ok_at": "2026-12-31T14:53:11-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -32,12 +32,12 @@
    "name": "Clasificados Los Tiempos",
    "status": "ok",
    "error": null,
-   "jobs_seen": 64,
-   "jobs_read": 64,
-   "seconds": 41.9,
+   "jobs_seen": 65,
+   "jobs_read": 65,
+   "seconds": 42.5,
    "jobs_usual": 64,
    "warning": null,
-   "last_ok_at": "2026-12-29T14:10:40-04:00",
+   "last_ok_at": "2026-12-31T14:53:11-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -47,10 +47,10 @@
    "error": null,
    "jobs_seen": 8,
    "jobs_read": 8,
-   "seconds": 2.1,
+   "seconds": 2.3,
    "jobs_usual": 8,
    "warning": null,
-   "last_ok_at": "2026-12-29T14:10:40-04:00",
+   "last_ok_at": "2026-12-31T14:53:11-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -58,12 +58,12 @@
    "name": "TopTrabajos",
    "status": "ok",
    "error": null,
-   "jobs_seen": 5,
-   "jobs_read": 1,
-   "seconds": 3.8,
+   "jobs_seen": 4,
+   "jobs_read": 0,
+   "seconds": 2.1,
    "jobs_usual": 3,
    "warning": null,
-   "last_ok_at": "2026-12-29T14:10:40-04:00",
+   "last_ok_at": "2026-12-31T14:53:11-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -71,12 +71,12 @@
    "name": "Remotive",
    "status": "ok",
    "error": null,
-   "jobs_seen": 6,
-   "jobs_read": 6,
-   "seconds": 1.7,
-   "jobs_usual": 8,
+   "jobs_seen": 5,
+   "jobs_read": 5,
+   "seconds": 2.0,
+   "jobs_usual": 7,
    "warning": null,
-   "last_ok_at": "2026-12-29T14:10:40-04:00",
+   "last_ok_at": "2026-12-31T14:53:11-04:00",
    "failures_in_a_row": 0
   },
   {
@@ -84,12 +84,12 @@
    "name": "We Work Remotely",
    "status": "ok",
    "error": null,
-   "jobs_seen": 47,
-   "jobs_read": 47,
-   "seconds": 2.1,
-   "jobs_usual": 48,
+   "jobs_seen": 54,
+   "jobs_read": 54,
+   "seconds": 2.4,
+   "jobs_usual": 49,
    "warning": null,
-   "last_ok_at": "2026-12-29T14:10:40-04:00",
+   "last_ok_at": "2026-12-31T14:53:11-04:00",
    "failures_in_a_row": 0
   }
  ]
