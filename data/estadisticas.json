@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T14:53:11-04:00",
+ "generated_at": "2026-12-31T18:46:24-04:00",
  "days": [
   {
    "date": "2026-12-24",
@@ -33,8 +33,8 @@
   },
   {
    "date": "2026-12-31",
-   "active": 1261,
-   "found": 157
+   "active": 1279,
+   "found": 175
   }
  ],
  "salaries": [
@@ -141,6 +141,11 @@
    "count": 17
   },
   {
+   "key": "crecer ifd",
+   "label": "Crecer IFD",
+   "count": 13
+  },
+  {
    "key": "grupo pacheco",
    "label": "Grupo Pacheco",
    "count": 13
@@ -153,11 +158,6 @@
   {
    "key": "banco fortaleza",
    "label": "Banco Fortaleza S.A.",
-   "count": 12
-  },
-  {
-   "key": "crecer ifd",
-   "label": "Crecer IFD",
    "count": 12
   },
   {
