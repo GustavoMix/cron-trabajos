@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T19:46:48-04:00",
+ "generated_at": "2027-01-01T05:57:32-04:00",
  "days": [
   {
    "date": "2026-12-24",
@@ -35,6 +35,11 @@
    "date": "2026-12-31",
    "active": 1909,
    "found": 814
+  },
+  {
+   "date": "2027-01-01",
+   "active": 1847,
+   "found": 5
   }
  ],
  "salaries": [
@@ -42,19 +47,19 @@
    "key": "ventas",
    "label": "Ventas y comercial",
    "median_bob": 3300,
-   "count": 44
+   "count": 32
   },
   {
    "key": "logistica",
    "label": "Logística y transporte",
    "median_bob": 3300,
-   "count": 15
+   "count": 13
   },
   {
    "key": "otros",
    "label": "Otros",
-   "median_bob": 3300,
-   "count": 10
+   "median_bob": 3100,
+   "count": 9
   },
   {
    "key": "seguridad_limpieza",
@@ -103,22 +108,17 @@
   {
    "key": "bpo center",
    "label": "BPO Center",
-   "count": 72
+   "count": 69
   },
   {
    "key": "farmacorp",
    "label": "Farmacorp",
-   "count": 42
-  },
-  {
-   "key": "grupo lucky",
-   "label": "Grupo Lucky",
    "count": 37
   },
   {
    "key": "indatta",
    "label": "Indatta",
-   "count": 23
+   "count": 22
   },
   {
    "key": "nibol",
@@ -126,23 +126,13 @@
    "count": 22
   },
   {
+   "key": "grupo lucky",
+   "label": "Grupo Lucky",
+   "count": 20
+  },
+  {
    "key": "human value",
    "label": "Human Value",
-   "count": 17
-  },
-  {
-   "key": "laboratorios terbol",
-   "label": "Laboratorios Térbol",
-   "count": 16
-  },
-  {
-   "key": "acierta cainco",
-   "label": "Acierta - CAINCO",
-   "count": 15
-  },
-  {
-   "key": "grupo pacheco",
-   "label": "Grupo Pacheco",
    "count": 14
   },
   {
@@ -156,9 +146,19 @@
    "count": 13
   },
   {
+   "key": "laboratorios terbol",
+   "label": "Laboratorios Térbol",
+   "count": 13
+  },
+  {
    "key": "banco fortaleza",
    "label": "Banco Fortaleza S.A.",
    "count": 12
+  },
+  {
+   "key": "acierta cainco",
+   "label": "Acierta - CAINCO",
+   "count": 11
   },
   {
    "key": "batebol",
@@ -169,6 +169,11 @@
    "key": "cruzimex",
    "label": "Cruzimex Ltda",
    "count": 11
+  },
+  {
+   "key": "grupo pacheco",
+   "label": "Grupo Pacheco",
+   "count": 10
   },
   {
    "key": "oxford english school",
