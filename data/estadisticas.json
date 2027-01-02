@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T19:57:23-04:00",
+ "generated_at": "2027-01-02T05:24:46-04:00",
  "days": [
   {
    "date": "2026-12-24",
@@ -40,6 +40,11 @@
    "date": "2027-01-01",
    "active": 1866,
    "found": 28
+  },
+  {
+   "date": "2027-01-02",
+   "active": 1837,
+   "found": 9
   }
  ],
  "salaries": [
@@ -108,7 +113,7 @@
   {
    "key": "bpo center",
    "label": "BPO Center",
-   "count": 69
+   "count": 63
   },
   {
    "key": "farmacorp",
@@ -123,7 +128,7 @@
   {
    "key": "nibol",
    "label": "NIBOL Ltda.",
-   "count": 22
+   "count": 21
   },
   {
    "key": "grupo lucky",
